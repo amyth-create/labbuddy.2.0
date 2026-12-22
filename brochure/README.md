@@ -1,0 +1,27 @@
+# Lab Buddy landing page
+
+A one-page brochure for Lab Buddy 2.0 (concept product, target specifications), served as a Claude artifact titled
+"Lab Buddy: landing page". It shows the real Joey model with the 3D renderer from the proof of concept.
+
+| File | What it is |
+|---|---|
+| `index.html` | The page: HTML, CSS and script in one file |
+| `js/companion3d.js` | Joey's 3D renderer, copied unchanged from `amyth-create/lab-buddy` (`js/companion3d.js`) |
+| `js/companion-model.js` | Joey's model and animation table, copied unchanged from the same place |
+| `js/vendor-three.js` | three.js r187, MIT licence (notice at the top of the file), copied unchanged from the same place |
+
+If Joey's model changes in `lab-buddy`, copy the three `js/` files again.
+
+## Preview
+
+```bash
+cd brochure && python3 -m http.server 8931     # then open http://127.0.0.1:8931/
+```
+
+## Publish
+
+Publish `index.html` and the three `js/` files together, at those paths: `js/companion3d.js` loads the other two by
+relative path. A change to the page goes to two places: this repository and the artifact.
+
+Checked on 2026-12-22 in Chromium at 1360 px, at 390 px and in dark mode: 3D Joey renders, no console errors, no
+sideways scroll. Sample names, ids and times on the page are made up.

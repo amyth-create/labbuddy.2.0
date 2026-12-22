@@ -1,0 +1,41 @@
+# Decision log
+
+Product decisions for Lab Buddy 2.0, newest area last. All were made on 2026-12-22 while defining the ideal product
+(not the roadmap from the current proof of concept). Each line says what was decided and why.
+
+## Product and platform
+
+| Decision | Why |
+|---|---|
+| A proactive lab assistant that takes notes and that you can discuss research ideas with; the handheld device is enough on its own, and the PC is only for audit and a second check | The device is the whole experience during the working day |
+| Listens only while the button is pressed; no always-on listening | Privacy in a shared lab; no wake word |
+| Models only through Azure AI Foundry, in the institute's own Azure | Agreed with the supervisor: no work leaves the institute's control |
+| Wi-Fi only; no cellular, no camera | The lab always has Wi-Fi; a camera is not wanted |
+| A personal assistant for one researcher, not a shared lab system | Memory that grows with one person is the product |
+
+## Notebook and data
+
+| Decision | Why |
+|---|---|
+| No sample-ID scanning (no NFC or barcode reader) | Not wanted; context comes from what is said and from instrument software |
+| In the lab it is a lab notebook with a full audit trail | Entries must stand as a record |
+| The researcher can export everything | The institute's rules allow it |
+| One notebook with visibility set per entry (private, shared, lab-wide), not two separate stores | Lab notebook entries are not always public; the researcher regulates what is shared |
+| The PI sees only metadata of private entries (existence, date, kind, integrity; titles count as content) | Privacy while working, with enough for audits |
+| The data belongs to the institute, as with paper lab notebooks | Institute ownership rules |
+| When the researcher leaves, the PI can read their private entries, like a paper notebook handed over; a 30-day review comes first and nothing can be deleted | Same rule as paper notebooks |
+
+## Research partner, nudges and Joey
+
+| Decision | Why |
+|---|---|
+| Joey recalls, connects, critiques and proposes experiments, but never acts alone (no booking, ordering or filing plans without confirmation) | Proposals are useful; actions need the researcher |
+| Joey never speaks unprompted; nudges come by vibration and screen, and a press plays them | A shared lab; private matters stay private |
+| Joey is a "sharp lab colleague": brief, honest, pushes back once with reasons, no flattery, no streaks or guilt | Most useful for research talk; respects time |
+
+## Hardware
+
+| Decision | Why |
+|---|---|
+| Unlock with a PIN on screen, entered once at undocking | Fingerprints do not work through gloves; a badge reader was not wanted |
+| Round 45 mm device, solvent-resistant IP65 housing, NPU with on-device speech to text, 3 microphones, vibration motor (LRA), always-on AMOLED, Wi-Fi 6 Enterprise and Bluetooth, about 600 mAh | Follows from the decisions above; see the technical sheet |
