@@ -1,0 +1,28 @@
+subsystem,item,candidate,qty,unit_usd_low,unit_usd_high,basis,note
+Compute,Application processor,"NXP i.MX 93 dual Cortex-A55, 11 x 11 mm",1,12,20,recalled,Package size checked; price not quoted
+Compute,Power management IC,NXP PCA9451A class,1,2,4,recalled,Reference PMIC for the i.MX 93
+Compute,RAM,"2 GB LPDDR4/4X",1,8,20,recalled,Memory prices are volatile; get a quote
+Compute,Storage,"32 GB eMMC 5.1",1,6,14,recalled,Memory prices are volatile; get a quote
+Compute,Secure element,NXP EdgeLock SE05x class,1,1.5,3,recalled,
+Radio,Wi-Fi 6 and Bluetooth module,"Murata Type 2EL (NXP IW612), 8.8 x 7.7 x 1.3 mm",1,8,13,recalled,Size checked; pre-certified module
+Radio,Antenna and matching,Dual-band chip or flex antenna,1,0.5,1.5,recalled,
+Display,Round AMOLED with touch,"466 x 466, MIPI-DSI, CO5300 class",1,12,35,recalled,"Low end 1.43 in, high end 1.75 in or a brighter custom panel"
+Display,Cover lens,Chemically strengthened glass,1,1.5,4,recalled,
+Display,AMOLED bias supply,ELVDD/ELVSS converter,1,0.8,1.5,recalled,
+Audio,MEMS microphone,"PDM, SNR 65 dB or better",3,0.8,1.5,recalled,
+Audio,Acoustic vent membrane,ePTFE for IP65,4,0.3,0.8,recalled,3 microphones and 1 speaker
+Audio,Micro speaker,"1511 class, 8 ohm",1,1.5,3,recalled,
+Audio,Speaker amplifier,I2S class-D with protection,1,0.8,2,recalled,
+Haptics,Linear resonant actuator,8 mm class,1,1,2,recalled,
+Haptics,Haptic driver,TI DRV2605L class,1,1,2,recalled,
+Power,Battery,"Round lithium polymer, 35 mm x 6 mm, about 600 mAh, with protection",1,3,6,recalled,Size class checked; UN 38.3 report needed
+Power,Charger and power path,Switch-mode 1-cell charger,1,1.5,3,recalled,
+Power,Fuel gauge,MAX1704x class,1,1,2,recalled,
+Power,Input protection,"Over-voltage, reverse and ESD on the pogo pins",1,0.5,1.5,recalled,
+Mechanics,Buttons hall sensor pogo contacts magnets,,1,2,5,recalled,
+Board,Passives crystals ESD connectors,,1,5,9,recalled,
+Board,Printed circuit board,"8 to 10 layer HDI, 39 mm round",1,4,10,recalled,At about 1000 units; far higher for 10
+Board,Assembly and test,,1,6,12,recalled,
+Housing,Housing seals clip,PP/PBT-family moulding,1,6,12,recalled,Tooling not included
+Dock,Desk dock,"USB-C, pogo pins, magnets, housing",1,8,15,recalled,
+Pack,Packaging and cable,,1,2,4,recalled,
