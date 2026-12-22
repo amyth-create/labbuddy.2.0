@@ -1,0 +1,192 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Lab Buddy bench prototype P0: device-tree overlay for the NXP FRDM i.MX 93
+ * board, matching labbuddy-bench-p0.kicad_sch.
+ *
+ * Written against NXP linux-imx, branch lf-6.18.y, base file
+ * arch/arm64/boot/dts/freescale/imx93-11x11-frdm.dts. The microphone, I2C and
+ * audio pin groups follow NXP's own imx93-11x11-frdm-aud-hat.dts.
+ *
+ * Status: compiles and applies to that base with dtc and fdtoverlay.
+ * Never loaded on a board.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/clock/imx93-clock.h>
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/input/linux-event-codes.h>
+#include <dt-bindings/input/ti-drv260x.h>
+
+#include "imx93-pinfunc.h"
+
+&{/} {
+	bench-keys {
+		compatible = "gpio-keys";
+		pinctrl-names = "default";
+		pinctrl-0 = <&pinctrl_bench_keys>;
+
+		/* SW1 on P11 pin 27. Wakes the board from sleep. */
+		button-talk {
+			label = "Talk";
+			linux,code = <KEY_F13>;
+			gpios = <&gpio2 0 GPIO_ACTIVE_LOW>;
+			wakeup-source;
+		};
+
+		/* SW2 on P11 pin 28 */
+		button-busy {
+			label = "Busy";
+			linux,code = <KEY_F14>;
+			gpios = <&gpio2 1 GPIO_ACTIVE_LOW>;
+		};
+	};
+
+	/* U1: SD on P11 pin 35 */
+	bench_amp: amplifier {
+		compatible = "maxim,max98357a";
+		#sound-dai-cells = <0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&pinctrl_bench_amp>;
+		sdmode-gpios = <&gpio2 19 GPIO_ACTIVE_HIGH>;
+	};
+
+	sound-speaker {
+		compatible = "simple-audio-card";
+		simple-audio-card,name = "bench-speaker";
+		simple-audio-card,format = "i2s";
+		simple-audio-card,bitclock-master = <&bench_speaker_cpu>;
+		simple-audio-card,frame-master = <&bench_speaker_cpu>;
+
+		bench_speaker_cpu: simple-audio-card,cpu {
+			sound-dai = <&sai3>;
+		};
+
+		simple-audio-card,codec {
+			sound-dai = <&bench_amp>;
+		};
+	};
+
+	/* MK1 to MK3: three of the four channels on two data lines */
+	sound-micfil {
+		compatible = "fsl,imx-audio-card";
+		model = "micfil-audio";
+
+		pri-dai-link {
+			link-name = "micfil hifi";
+			format = "i2s";
+
+			cpu {
+				sound-dai = <&micfil>;
+			};
+		};
+	};
+};
+
+/* The header's 3.3 V and 5 V pins are switched off unless a consumer asks. */
+&reg_vexp_3v3 {
+	regulator-always-on;
+};
+
+&reg_vexp_5v {
+	regulator-always-on;
+};
+
+/* Pad GPIO_IO04 drives board LED 1 through TPM3; it is the microphone clock here. */
+&tpm3 {
+	status = "disabled";
+};
+
+&micfil {
+	#sound-dai-cells = <0>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&pinctrl_bench_pdm>;
+	assigned-clocks = <&clk IMX93_CLK_PDM>;
+	assigned-clock-parents = <&clk IMX93_CLK_AUDIO_PLL>;
+	assigned-clock-rates = <49152000>;
+	status = "okay";
+};
+
+&sai3 {
+	#sound-dai-cells = <0>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&pinctrl_bench_sai3>;
+	clocks = <&clk IMX93_CLK_SAI3_IPG>, <&clk IMX93_CLK_DUMMY>,
+		 <&clk IMX93_CLK_SAI3_GATE>,
+		 <&clk IMX93_CLK_DUMMY>, <&clk IMX93_CLK_DUMMY>,
+		 <&clk IMX93_CLK_AUDIO_PLL>;
+	clock-names = "bus", "mclk0", "mclk1", "mclk2", "mclk3", "pll8k";
+	assigned-clocks = <&clk IMX93_CLK_SAI3>;
+	assigned-clock-parents = <&clk IMX93_CLK_AUDIO_PLL>;
+	assigned-clock-rates = <12288000>;
+	status = "okay";
+};
+
+&lpi2c4 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	clock-frequency = <400000>;
+	pinctrl-names = "default", "sleep";
+	pinctrl-0 = <&pinctrl_bench_lpi2c4>;
+	pinctrl-1 = <&pinctrl_bench_lpi2c4>;
+	status = "okay";
+
+	/* U2: EN on P11 pin 8 */
+	haptics@5a {
+		compatible = "ti,drv2605l";
+		reg = <0x5a>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&pinctrl_bench_haptic>;
+		enable-gpios = <&gpio2 14 GPIO_ACTIVE_HIGH>;
+		mode = <DRV260X_LRA_MODE>;
+		library-sel = <DRV260X_LIB_LRA>;
+		/* Placeholders: set both from the datasheet of the actuator bought. */
+		vib-rated-mv = <1800>;
+		vib-overdrive-mv = <2500>;
+	};
+};
+
+&iomuxc {
+	pinctrl_bench_keys: benchkeysgrp {
+		fsl,pins = <
+			MX93_PAD_GPIO_IO00__GPIO2_IO00		0x31e
+			MX93_PAD_GPIO_IO01__GPIO2_IO01		0x31e
+		>;
+	};
+
+	pinctrl_bench_amp: benchampgrp {
+		fsl,pins = <
+			MX93_PAD_GPIO_IO19__GPIO2_IO19		0x31e
+		>;
+	};
+
+	pinctrl_bench_haptic: benchhapticgrp {
+		fsl,pins = <
+			MX93_PAD_GPIO_IO14__GPIO2_IO14		0x31e
+		>;
+	};
+
+	pinctrl_bench_pdm: benchpdmgrp {
+		fsl,pins = <
+			MX93_PAD_GPIO_IO04__PDM_CLK		0x31e
+			MX93_PAD_GPIO_IO05__PDM_BIT_STREAM00	0x31e
+			MX93_PAD_GPIO_IO06__PDM_BIT_STREAM01	0x31e
+		>;
+	};
+
+	pinctrl_bench_lpi2c4: benchlpi2c4grp {
+		fsl,pins = <
+			MX93_PAD_GPIO_IO03__LPI2C4_SCL		0x40000b9e
+			MX93_PAD_GPIO_IO02__LPI2C4_SDA		0x40000b9e
+		>;
+	};
+
+	pinctrl_bench_sai3: benchsai3grp {
+		fsl,pins = <
+			MX93_PAD_GPIO_IO26__SAI3_TX_SYNC	0x31e
+			MX93_PAD_GPIO_IO16__SAI3_TX_BCLK	0x31e
+			MX93_PAD_GPIO_IO21__SAI3_TX_DATA00	0x31e
+		>;
+	};
+};

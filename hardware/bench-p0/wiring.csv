@@ -1,0 +1,41 @@
+part,role,part_pin,net,connects_to,header_signal,processor_function,pin_number_basis
+MK1,Microphone 1 (left slot of data line 0),3V,+3V3,P11 pin 1,VEXP_3V3,Switched 3.3 V supply,"Board manual, as indexed by web search"
+MK1,Microphone 1 (left slot of data line 0),GND,GND,P11 pin 6 or 39,GND,Ground,"pin 6: Header numbering pattern; check with a meter; pin 39: Board manual, as indexed by web search"
+MK1,Microphone 1 (left slot of data line 0),SEL,GND,P11 pin 6 or 39,GND,Ground,"pin 6: Header numbering pattern; check with a meter; pin 39: Board manual, as indexed by web search"
+MK1,Microphone 1 (left slot of data line 0),CLK,PDM_CLK,P11 pin 7,GPIO_IO04,PDM_CLK,Header numbering pattern; check with a meter
+MK1,Microphone 1 (left slot of data line 0),DAT,PDM_D0,P11 pin 29,GPIO_IO05,PDM_BIT_STREAM0,"Board manual, as indexed by web search"
+MK2,Microphone 2 (right slot of data line 0),3V,+3V3,P11 pin 1,VEXP_3V3,Switched 3.3 V supply,"Board manual, as indexed by web search"
+MK2,Microphone 2 (right slot of data line 0),GND,GND,P11 pin 6 or 39,GND,Ground,"pin 6: Header numbering pattern; check with a meter; pin 39: Board manual, as indexed by web search"
+MK2,Microphone 2 (right slot of data line 0),SEL,+3V3,P11 pin 1,VEXP_3V3,Switched 3.3 V supply,"Board manual, as indexed by web search"
+MK2,Microphone 2 (right slot of data line 0),CLK,PDM_CLK,P11 pin 7,GPIO_IO04,PDM_CLK,Header numbering pattern; check with a meter
+MK2,Microphone 2 (right slot of data line 0),DAT,PDM_D0,P11 pin 29,GPIO_IO05,PDM_BIT_STREAM0,"Board manual, as indexed by web search"
+MK3,Microphone 3 (left slot of data line 1),3V,+3V3,P11 pin 1,VEXP_3V3,Switched 3.3 V supply,"Board manual, as indexed by web search"
+MK3,Microphone 3 (left slot of data line 1),GND,GND,P11 pin 6 or 39,GND,Ground,"pin 6: Header numbering pattern; check with a meter; pin 39: Board manual, as indexed by web search"
+MK3,Microphone 3 (left slot of data line 1),SEL,GND,P11 pin 6 or 39,GND,Ground,"pin 6: Header numbering pattern; check with a meter; pin 39: Board manual, as indexed by web search"
+MK3,Microphone 3 (left slot of data line 1),CLK,PDM_CLK,P11 pin 7,GPIO_IO04,PDM_CLK,Header numbering pattern; check with a meter
+MK3,Microphone 3 (left slot of data line 1),DAT,PDM_D1,P11 pin 31,GPIO_IO06,PDM_BIT_STREAM1,"Board manual, as indexed by web search"
+SW1,Talk button,A,BTN_TALK,P11 pin 27,GPIO_IO00,"GPIO2_IO00, input, pull-up","Board manual, as indexed by web search"
+SW1,Talk button,B,GND,P11 pin 6 or 39,GND,Ground,"pin 6: Header numbering pattern; check with a meter; pin 39: Board manual, as indexed by web search"
+SW2,Busy button,A,BTN_BUSY,P11 pin 28,GPIO_IO01,"GPIO2_IO01, input, pull-up","Board manual, as indexed by web search"
+SW2,Busy button,B,GND,P11 pin 6 or 39,GND,Ground,"pin 6: Header numbering pattern; check with a meter; pin 39: Board manual, as indexed by web search"
+U1,Speaker amplifier,VIN,+5V,P11 pin 2,VEXP_5V,Switched 5 V supply,Header numbering pattern; check with a meter
+U1,Speaker amplifier,GND,GND,P11 pin 6 or 39,GND,Ground,"pin 6: Header numbering pattern; check with a meter; pin 39: Board manual, as indexed by web search"
+U1,Speaker amplifier,BCLK,I2S_BCLK,P11 pin 36,GPIO_IO16,SAI3_TX_BCLK,"Board manual, as indexed by web search"
+U1,Speaker amplifier,LRC,I2S_LRCLK,P11 pin 37,GPIO_IO26,SAI3_TX_SYNC,"Board manual, as indexed by web search"
+U1,Speaker amplifier,DIN,I2S_DOUT,P11 pin 40,GPIO_IO21,SAI3_TX_DATA0,"Board manual, as indexed by web search"
+U1,Speaker amplifier,SD,AMP_SD,P11 pin 35,GPIO_IO19,"GPIO2_IO19, output","Board manual, as indexed by web search"
+U1,Speaker amplifier,GAIN,,not connected,,,
+U1,Speaker amplifier,OUT+,SPK_P,LS1 +,,,
+U1,Speaker amplifier,OUT-,SPK_N,LS1 -,,,
+LS1,Speaker,+,SPK_P,U1 OUT+,,,
+LS1,Speaker,-,SPK_N,U1 OUT-,,,
+U2,"Haptic driver, I2C address 0x5A",VIN,+3V3,P11 pin 1,VEXP_3V3,Switched 3.3 V supply,"Board manual, as indexed by web search"
+U2,"Haptic driver, I2C address 0x5A",GND,GND,P11 pin 6 or 39,GND,Ground,"pin 6: Header numbering pattern; check with a meter; pin 39: Board manual, as indexed by web search"
+U2,"Haptic driver, I2C address 0x5A",SCL,I2C4_SCL,P11 pin 5,GPIO_IO03,LPI2C4_SCL,Header numbering pattern; check with a meter
+U2,"Haptic driver, I2C address 0x5A",SDA,I2C4_SDA,P11 pin 3,GPIO_IO02,LPI2C4_SDA,NXP Community post on the board schematic
+U2,"Haptic driver, I2C address 0x5A",EN,HAPTIC_EN,P11 pin 8,GPIO_IO14,"GPIO2_IO14, output","Board manual, as indexed by web search"
+U2,"Haptic driver, I2C address 0x5A",IN,,not connected,,,
+U2,"Haptic driver, I2C address 0x5A",OUT+,LRA_P,M1 +,,,
+U2,"Haptic driver, I2C address 0x5A",OUT-,LRA_N,M1 -,,,
+M1,Vibration motor,+,LRA_P,U2 OUT+,,,
+M1,Vibration motor,-,LRA_N,U2 OUT-,,,

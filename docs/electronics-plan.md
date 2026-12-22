@@ -10,7 +10,7 @@ build a bench prototype, not a design ready for a circuit board.
 | Finding | Consequence |
 | --- | --- |
 | No single wearable chip found meets every line of the sheet. Qualcomm's Snapdragon W5+ Gen 1 has 802.11n Wi-Fi, not Wi-Fi 6 | Wi-Fi 6 needs a separate radio module, which favours a general-purpose processor |
-| NXP's i.MX 93 with an NXP Wi-Fi 6 module covers the sheet on paper and can be bought in single units | Recommended for the first prototype; the decision is still open |
+| NXP's i.MX 93 with an NXP Wi-Fi 6 module covers the sheet on paper and can be bought in single units | Chosen for the prototype on 2026-12-22 (see the [decision log](decisions.md)) |
 | A development board with that processor, 2 GB RAM, 32 GB storage and the Wi-Fi 6 radio sells for $74 to $102 | The main risks can be measured on a bench before any custom board exists |
 | A 1.8 in round display does not fit a 45 mm housing: a 1.75 in panel is about 46 mm wide on its own | Either the housing grows to about 50 mm or the display shrinks to about 1.43 in |
 | Round panels found on sale are rated 350 to 700 nits, not 1000 | 1000 nits needs a custom or supplier-confirmed panel |
@@ -52,11 +52,11 @@ knowledge of the part class and still to be confirmed in a datasheet.
 | Software | Android or Wear OS (recalled) | Linux | Linux | Bare metal or a small real-time system |
 | Fit to the sheet | Misses Wi-Fi 6 | Meets it on paper | Meets it; battery life at risk | Misses RAM and speech quality |
 
-**Recommendation: route B for the bench prototype and the first custom board**, with route C as the fallback if speech
-to text is too slow, and route A kept as the benchmark for battery life if the product goes to volume. Reasons: every
-part can be bought now, the processor and the radio come from one vendor with shared software, and a $74 to $102 board
-already combines them. The cost of B is power: it depends on a sleep state that has not been measured. This is a
-product decision and is not yet in [`decisions.md`](decisions.md).
+**Decided 2026-12-22: route B for the bench prototype and the first custom board**, with route C as the fallback if
+speech to text is too slow, and route A kept as the benchmark for battery life if the product goes to volume. Reasons:
+every part can be bought now, the processor and the radio come from one vendor with shared software, and a $74 to $102
+board already combines them. The cost of B is power: it depends on a sleep state that has not been measured. The
+decision is in [`decisions.md`](decisions.md).
 
 ## Architecture (route B)
 
@@ -213,8 +213,8 @@ tools, radio and safety certification, battery transport testing, and engineerin
 
 | Step | What is built | What it measures or proves |
 | --- | --- | --- |
-| P0: bench | NXP FRDM i.MX 93 board ($74 to $102), a round AMOLED module, 3 microphones, speaker, vibration motor, wired on a bench | Sleep power and wake time; talking power; speech-to-text speed and misheard-word rate on lab vocabulary; login to eduroam; LE Audio with earbuds; glove touch |
-| P1: first custom board | Processor, RAM, storage and radio on a round board in the chosen size | Fit, heat while charging, antenna performance inside the housing, microphone array in a real fume hood |
+| P0: bench ([schematic and wiring](../hardware/bench-p0/README.md)) | NXP FRDM i.MX 93 board ($74 to $102), 3 microphones, speaker, vibration motor and 2 buttons, wired on a bench; a 7 in display the board already supports stands in for the round AMOLED | Sleep power and wake time; talking power; speech-to-text speed and misheard-word rate on lab vocabulary; login to eduroam; LE Audio with earbuds |
+| P1: first custom board | Processor, RAM, storage and radio on a round board in the chosen size, with the round AMOLED | Fit, heat while charging, antenna performance inside the housing, microphone array in a real fume hood, glove touch |
 | P2: pilot units | P1 revised, in moulded housings with the dock | The brief's pilot: 3 to 5 researchers over 4 to 6 weeks |
 
 P0 needs no custom circuit board and answers the two questions the whole plan rests on: whether sleep power fits the
@@ -225,7 +225,6 @@ the memory routing and the antenna.
 
 | Decision | Options | Recommendation |
 | --- | --- | --- |
-| Processor route | A, B, C or D above | B for the prototype |
 | Housing and display size | 45 mm with a 1.43 in display (keys about 7.3 to 7.9 mm), or about 50 mm with a 1.75 in display (keys about 8.8 to 9.5 mm) | About 50 mm: gloved PIN entry is the reason the keys were sized at 10 mm |
 | Display brightness | Accept 700 nits, or ask suppliers for a 1000-nit panel | Ask two suppliers before deciding |
 | Data on the dock pins | Power only, or power plus USB | Power plus USB, for setup and factory programming |
@@ -238,7 +237,7 @@ The first two change the hardware sheet and the decision log ("Round 45 mm devic
 - Done: public sources searched on 2026-12-22 for the parts marked "Checked"; fit, power and cost figures calculated
   from those and from the brief.
 - Not done: no datasheet was read in full, no supplier was contacted, no price was quoted, nothing was built or
-  measured, and no schematic or board layout exists.
+  measured, and no board layout exists. The only schematic is the bench wiring for P0, which is unbuilt.
 - Three facts rest on a secondary source or disagree between sources: the 174 mW idle figure (a forum summary of NXP
   note AN13917), the Bluetooth version of the radio module (5.3 or 5.4), and the smallest i.MX 93 module size (25, 27
   or 29 mm).
