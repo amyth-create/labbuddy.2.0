@@ -19,7 +19,7 @@ Power,Battery,"Round lithium polymer, 35 mm x 6 mm, about 600 mAh, with protecti
 Power,Charger and power path,Switch-mode 1-cell charger,1,1.5,3,recalled,
 Power,Fuel gauge,MAX1704x class,1,1,2,recalled,
 Power,Input protection,"Over-voltage, reverse and ESD on the pogo pins",1,0.5,1.5,recalled,
-Mechanics,Buttons hall sensor pogo contacts magnets,,1,2,5,recalled,
+Mechanics,Buttons hall sensor pogo contacts lanyard eyelet,,1,2,5,recalled,
 Board,Passives crystals ESD connectors,,1,5,9,recalled,
 Board,Printed circuit board,"8 to 10 layer HDI, 44 mm round",1,4,10,recalled,At about 1000 units; far higher for 10
 Board,Assembly and test,,1,6,12,recalled,

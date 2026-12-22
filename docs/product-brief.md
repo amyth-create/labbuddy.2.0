@@ -115,7 +115,7 @@ values are target specifications.
 | Part | Specification |
 | --- | --- |
 | Size and weight | Round, 52 mm across and 14 mm thick; about 45 g |
-| Wearing | Lab-coat clip, lanyard, magnetic mount for bench or fume-hood sash |
+| Wearing | Lab-coat clip or lanyard |
 | Housing | Solvent-resistant polypropylene/PBT-family plastic (not polycarbonate, which cracks under acetone); IP65; 1.5 m drop; wipeable with 70% isopropanol |
 | Controls | One large talk button usable in nitrile gloves; side button for busy mode |
 | Processor | Wearable-class chip with a neural processing unit, 2 GB RAM: on-device noise and echo cancellation, and on-device speech to text so dictation works when Wi-Fi drops |

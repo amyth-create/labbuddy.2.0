@@ -199,7 +199,7 @@ Unit prices are recalled typical prices at about 1000 units, not quotes; the lin
 | Audio | $5.90 | $12.70 |
 | Haptics | $2.00 | $4.00 |
 | Power (cell, charger, gauge, protection) | $6.00 | $12.50 |
-| Buttons, sensor, contacts, magnets | $2.00 | $5.00 |
+| Buttons, sensor, contacts, lanyard eyelet | $2.00 | $5.00 |
 | Board, small parts, assembly and test | $15.00 | $31.00 |
 | Housing | $6.00 | $12.00 |
 | **Device** | **$95.20** | **$193.20** |
@@ -229,10 +229,26 @@ the memory routing and the antenna.
 | Display brightness | Accept 700 nits, or ask suppliers for a 1000-nit panel | Ask two suppliers before deciding |
 | Data on the dock pins | Power only, or power plus USB | Power plus USB, for setup and factory programming |
 | Motion sensor | Leave out as in the brief, or add one | Leave out until a feature needs it |
+| How the dock holds the device | The brief's dock has magnetic pogo pins, and the device no longer carries a magnet: a steel disc in the device with magnets in the dock, or a shaped cradle | Shaped cradle, so no steel sits near the dock contacts |
 
-Decided so far, in the [decision log](decisions.md): the i.MX 93 route, and a housing of 52 mm with a 1.75 in
-display. The brightness decision would change the hardware sheet. The housing model weighs 47 g with all parts, against the
+Decided so far, in the [decision log](decisions.md): the i.MX 93 route, a housing of 52 mm with a 1.75 in
+display, and no magnetic mount. The brightness decision would change the hardware sheet. The housing model weighs 47 g with all parts, against the
 45 g target; the target is unchanged.
+
+## Housing model: review findings
+
+A review of the housing model on 2026-12-22 measured and calculated the points below. They are estimates from a
+concept model, and none has been acted on except the magnetic mount, which is removed.
+
+| Finding | Figure | Offered change |
+| --- | --- | --- |
+| The cell has no pocket and little clearance | Gaps to the cell: speaker 0.20 mm, talk switch 0.40 mm, case rim 0.98 mm, vibration motor 1.15 mm | Cell supplier's drawing first; locating ribs holding the cell 0.5 mm off every hard part; a bay for its tab and leads; a 32 to 33 mm cell if room is short |
+| The board is held at one side and sits over the cell | Board parts 0.6 mm above the cell; free edge moves about 2 mm in a 1.5 m drop (hand estimate) | Insulating shield 0.2 to 0.3 mm thick over the cell; brass inserts and longer screws; support for the board's top edge from the case |
+| Dock contacts | Rigid pins 1.5 mm apart, stopping 0.2 mm short of the board pads | Sprung contacts; pins dead when off the dock |
+| Plastic | No flame rating given | A V-0 grade; printed nylon housings with a live cell for bench use only |
+| Not drawn | Cell temperature cut-off, pressure vent, lanyard | Add them; the lanyard a breakaway type |
+
+Have a qualified battery-safety engineer check the design before a live cell goes in.
 
 ## What was and was not done
 
