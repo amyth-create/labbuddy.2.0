@@ -197,17 +197,7 @@ Also tracked without a target: proposals made, run, and answering their question
 
 ## Price, certification and limits
 
-An estimated $250 to $350 per device plus a per-seat service fee, built from about $70 to $90 of parts and assembly at
-10,000 units.
-
-| Item | Estimate |
-| --- | --- |
-| Processor module | $25 to $40 |
-| Display | $10 to $15 |
-| Enclosure | $5 to $8 |
-| Battery | about $3 |
-| Audio, haptics, power, board, assembly | the rest of $70 to $90 |
-| Cloud service | per seat per month, to be set from pilot usage |
+An estimated $250 to $350 per device, plus a per-seat cloud service fee set from pilot usage.
 
 **Certification:** FCC (US), CE/RED (EU) and UKCA for the radios; IEC 62368-1 for electrical safety; UN 38.3 for
 battery transport; IP65 tested to IEC 60529; in-house wipe and splash tests with common lab solvents. An intrinsically
@@ -216,5 +206,5 @@ safe version for hazardous zones would be a separate product.
 **What Lab Buddy does not do:** listen without a press, take pictures, scan samples, run on cellular, speak
 unprompted, control instruments, or book, order or file anything without the owner's confirmation.
 
-**Estimates in this sheet:** prices, power figures, battery life and part costs come from published component classes
-and typical values, not from a built device. Every target is to be confirmed in a pilot.
+**Estimates in this sheet:** prices, power figures and battery life come from published component classes and typical
+values, not from a built device. Every target is to be confirmed in a pilot.
