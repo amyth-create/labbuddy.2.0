@@ -6,6 +6,7 @@ A one-page brochure for Lab Buddy 2.0 (concept product, target specifications), 
 | File | What it is |
 |---|---|
 | `index.html` | The page: HTML, CSS and script in one file |
+| `scenes.html` | Source of the product visuals in `docs/visuals/` (`?scene=hood` or `?scene=coat`) |
 | `js/companion3d.js` | Joey's 3D renderer, copied unchanged from `amyth-create/lab-buddy` (`js/companion3d.js`) |
 | `js/companion-model.js` | Joey's model and animation table, copied unchanged from the same place |
 | `js/vendor-three.js` | three.js r187, MIT licence (notice at the top of the file), copied unchanged from the same place |
@@ -25,3 +26,12 @@ relative path. A change to the page goes to two places: this repository and the 
 
 Checked on 2026-12-22 in Chromium at 1360 px, at 390 px and in dark mode: 3D Joey renders, no console errors, no
 sideways scroll. Sample names, ids and times on the page are made up.
+
+## Product visuals
+
+`docs/visuals/labbuddy-fume-hood.png` and `labbuddy-lab-coat.png` are rendered from `scenes.html` at 2x, with Joey
+held on one animation frame. To render them again, from the repository root:
+
+```bash
+(cd brochure && python3 -m http.server 8932 &) ; node docs/visuals/render.js
+```

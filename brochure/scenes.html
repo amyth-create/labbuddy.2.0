@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lab Buddy scenes</title>
+<!-- Source of docs/visuals/*.png. Open scenes.html?scene=hood or ?scene=coat; render with docs/visuals/render.js. -->
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff}
+.scene{position:relative;width:1600px;height:1000px;overflow:hidden;font-family:"Instrument Sans",system-ui,sans-serif;color:#0f1622}
+.scene>svg{position:absolute;inset:0}
+.puck{position:absolute;border-radius:50%;
+  background:radial-gradient(circle at 35% 28%,#ffffff 0,#f1f4f3 38%,#dfe5e3 70%,#cfd7d4 100%);
+  box-shadow:0 30px 60px -22px rgba(15,22,34,.55),0 10px 20px -10px rgba(15,22,34,.3),inset 0 -6px 14px rgba(15,22,34,.08)}
+.talk{position:absolute;right:-3.2%;top:40%;width:6%;height:20%;border-radius:999px;background:linear-gradient(90deg,#c9d2cf,#eef2f0);box-shadow:inset 0 0 0 1px rgba(15,22,34,.1)}
+.bezel{position:absolute;inset:7.5%;border-radius:50%;background:#0f1622;box-shadow:inset 0 0 0 2px #2a3546,inset 0 8px 24px rgba(0,0,0,.6)}
+.screen{position:absolute;inset:10%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 42%,#1b2638 0,#0d131e 70%)}
+.jhost{position:absolute;inset:4% 4% 13% 4%;border-radius:50%}
+.jhost .c-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sline{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);max-width:78%;text-align:center;color:#dff8ee;font-weight:600;line-height:1.2;white-space:nowrap;background:rgba(164,247,212,.1);border:1px solid rgba(164,247,212,.25);border-radius:999px;padding:4px 10px}
+.badge{position:absolute;right:19%;top:14%;min-width:22px;height:22px;border-radius:999px;background:#d9486a;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 6px}
+.ring{position:absolute;border-radius:50%;border:2px solid #d9486a;pointer-events:none}
+.label{position:absolute;font-size:22px;font-weight:600;color:#0e3b2d;line-height:1.25}
+.label small{display:block;font-size:17px;font-weight:500;color:#2f5a4b;margin-top:2px}
+.title{position:absolute;font-size:40px;font-weight:700;letter-spacing:-0.02em;color:#0e3b2d;line-height:1.05}
+.title small{display:block;font-size:20px;font-weight:500;letter-spacing:0;color:#2f5a4b;margin-top:10px;line-height:1.35;max-width:420px}
+.brand{position:absolute;display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:#0e3b2d}
+.brand i{width:22px;height:22px;border-radius:50%;background:#0f1622;box-shadow:inset 0 0 0 3px #f3f5f4;position:relative;display:block}
+.brand i::after{content:"";position:absolute;inset:7px;border-radius:50%;background:#a4f7d4}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="js/companion3d.js"></script>
+<script>
+{
+  const scene = new URLSearchParams(location.search).get('scene') || 'hood';
+
+  function puck(cx, cy, d, line, opts) {
+    const o = opts || {};
+    return `<div class="puck" style="left:${cx - d / 2}px;top:${cy - d / 2}px;width:${d}px;height:${d}px">
+      <div class="talk"></div><div class="bezel"></div>
+      <div class="screen"><div class="jhost" id="joey" data-state="${o.state || 'idle'}" data-attn="${o.attn || 'clear'}"></div>
+      ${o.badge ? `<span class="badge">${o.badge}</span>` : ''}
+      <span class="sline" style="font-size:${Math.round(d / 19)}px">${line}</span></div></div>`;
+  }
+
+  const HOOD = `
+  <svg viewBox="0 0 1600 1000" width="1600" height="1000" aria-hidden="true">
+    <defs>
+      <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6efe5"/><stop offset="1" stop-color="#c3e6d8"/></linearGradient>
+      <linearGradient id="inside" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7f6"/><stop offset="1" stop-color="#d5dddb"/></linearGradient>
+      <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9d2cf"/><stop offset=".5" stop-color="#eef2f0"/><stop offset="1" stop-color="#c3ccc9"/></linearGradient>
+      <linearGradient id="cab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f8f7"/><stop offset="1" stop-color="#e2e8e6"/></linearGradient>
+      <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".42"/><stop offset=".5" stop-color="#e7f6f0" stop-opacity=".16"/><stop offset="1" stop-color="#ffffff" stop-opacity=".3"/></linearGradient>
+      <linearGradient id="liquidV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdb8f3"/><stop offset="1" stop-color="#a98ae4"/></linearGradient>
+      <linearGradient id="liquidM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b6efd9"/><stop offset="1" stop-color="#7fd4b5"/></linearGradient>
+      <radialGradient id="glow" cx=".5" cy=".2" r=".8"><stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="1600" height="1000" fill="url(#wall)"/>
+    <rect y="905" width="1600" height="95" fill="#a9d6c4"/>
+    <!-- cabinet -->
+    <rect x="150" y="50" width="1000" height="870" rx="14" fill="url(#cab)" stroke="#bfc9c6" stroke-width="2"/>
+    <rect x="170" y="68" width="960" height="104" rx="8" fill="#e9eeec" stroke="#cfd7d4"/>
+    <rect x="200" y="100" width="190" height="40" rx="6" fill="#0f1622"/>
+    <circle cx="222" cy="120" r="7" fill="#46c48b"/>
+    <text x="240" y="127" font-size="19" font-weight="600" fill="#dff8ee" font-family="Instrument Sans">Airflow OK</text>
+    <!-- interior -->
+    <rect x="210" y="190" width="880" height="535" fill="url(#inside)"/>
+    <rect x="210" y="190" width="880" height="535" fill="url(#glow)"/>
+    <g fill="#c4ccca">${[0,1,2,3,4,5,6].map(i => `<rect x="${300 + i * 105}" y="232" width="70" height="9" rx="4.5"/><rect x="${300 + i * 105}" y="640" width="70" height="9" rx="4.5"/>`).join('')}</g>
+    <!-- glassware: stand + round-bottom flask, conical flask, beaker -->
+    <rect x="330" y="704" width="150" height="16" rx="4" fill="#5b6672"/>
+    <rect x="392" y="330" width="9" height="380" fill="#7b8692"/>
+    <rect x="392" y="470" width="110" height="9" rx="3" fill="#7b8692"/>
+    <rect x="484" y="452" width="34" height="38" rx="6" fill="#3c4652"/>
+    <path d="M488 420 L488 520 A72 72 0 1 0 512 520 L512 420 Z" fill="#ffffff" fill-opacity=".55" stroke="#9fb1ae" stroke-width="3"/>
+    <path d="M440 600 A62 62 0 0 0 560 600 Z" fill="url(#liquidV)"/>
+    <rect x="482" y="412" width="36" height="12" rx="4" fill="#9fb1ae"/>
+    <path d="M688 560 L688 610 L620 712 Q616 720 626 720 L814 720 Q824 720 818 712 L752 610 L752 560 Z" fill="#ffffff" fill-opacity=".55" stroke="#9fb1ae" stroke-width="3"/>
+    <path d="M650 668 L790 668 L818 712 Q824 720 814 720 L626 720 Q616 720 622 712 Z" fill="url(#liquidM)"/>
+    <rect x="680" y="550" width="80" height="14" rx="5" fill="#9fb1ae"/>
+    <rect x="880" y="590" width="130" height="130" rx="8" fill="#ffffff" fill-opacity=".55" stroke="#9fb1ae" stroke-width="3"/>
+    <rect x="884" y="650" width="122" height="66" rx="5" fill="url(#liquidV)" fill-opacity=".7"/>
+    <g stroke="#9fb1ae" stroke-width="2">${[0,1,2].map(i => `<line x1="890" x2="910" y1="${612 + i * 22}" y2="${612 + i * 22}"/>`).join('')}</g>
+    <!-- work surface and base -->
+    <rect x="190" y="720" width="920" height="22" fill="#2f3a46"/>
+    <rect x="190" y="742" width="920" height="168" fill="#e6ecea"/>
+    <rect x="230" y="765" width="410" height="120" rx="8" fill="#eff3f2" stroke="#cfd7d4" stroke-width="2"/>
+    <rect x="660" y="765" width="410" height="120" rx="8" fill="#eff3f2" stroke="#cfd7d4" stroke-width="2"/>
+    <rect x="600" y="815" width="26" height="8" rx="4" fill="#9aa6a3"/><rect x="674" y="815" width="26" height="8" rx="4" fill="#9aa6a3"/>
+    <!-- posts -->
+    <rect x="170" y="180" width="40" height="545" fill="url(#steel)"/>
+    <rect x="1090" y="180" width="40" height="545" fill="url(#steel)"/>
+    <!-- sash, raised -->
+    <rect x="210" y="186" width="880" height="300" fill="url(#glass)"/>
+    <g stroke="#ffffff" stroke-opacity=".55" stroke-width="10"><line x1="330" y1="486" x2="520" y2="186"/><line x1="370" y1="486" x2="560" y2="186"/></g>
+    <rect x="210" y="182" width="880" height="12" fill="#b4bfbc"/>
+    <rect x="210" y="470" width="880" height="26" rx="6" fill="url(#steel)" stroke="#aeb9b6"/>
+    <rect x="580" y="478" width="140" height="10" rx="5" fill="#8f9b98"/>
+    <!-- dock arm on the right post -->
+    <rect x="1124" y="372" width="96" height="26" rx="8" fill="#2b3443"/>
+    <circle cx="1330" cy="385" r="152" fill="#2b3443"/>
+    <circle cx="1330" cy="385" r="146" fill="none" stroke="#3b4657" stroke-width="3"/>
+    <!-- callout lines -->
+    <g stroke="#0e3b2d" stroke-width="2" fill="none"><path d="M1150 398 V610 H1238"/></g>
+    <circle cx="1150" cy="398" r="5" fill="#0e3b2d"/>
+  </svg>
+  <div class="brand" style="left:1250px;top:56px"><i></i>Lab Buddy</div>
+  ${puck(1330, 385, 280, 'SEC done · K-17', { attn: 'soon', badge: 1 })}
+  <div class="ring" style="left:1170px;top:225px;width:320px;height:320px;opacity:.55"></div>
+  <div class="ring" style="left:1150px;top:205px;width:360px;height:360px;opacity:.25"></div>
+  <div class="label" style="left:1248px;top:592px">Magnetic dock on the hood post<small>Eye level, beside the sash</small></div>
+  <div class="title" style="left:1248px;top:700px">At the fume hood<small>A run finished: two soft taps and one line on the screen. Hands stay in the hood.</small></div>`;
+
+  const COAT = `
+  <svg viewBox="0 0 1600 1000" width="1600" height="1000" aria-hidden="true">
+    <defs>
+      <linearGradient id="wall2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d6efe5"/><stop offset="1" stop-color="#bfe4d5"/></linearGradient>
+      <linearGradient id="coat" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e4eae8"/><stop offset=".25" stop-color="#ffffff"/><stop offset=".75" stop-color="#fbfcfc"/><stop offset="1" stop-color="#dfe6e4"/></linearGradient>
+      <linearGradient id="lap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#edf1f0"/></linearGradient>
+      <linearGradient id="pocket" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f9f8"/><stop offset="1" stop-color="#e9eeec"/></linearGradient>
+      <linearGradient id="clip" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9d2cf"/><stop offset=".5" stop-color="#f4f7f6"/><stop offset="1" stop-color="#c3ccc9"/></linearGradient>
+      <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+    </defs>
+    <rect width="1600" height="1000" fill="url(#wall2)"/>
+    <!-- a blurred lab behind -->
+    <g filter="url(#soft)" opacity=".55">
+      <rect x="40" y="120" width="300" height="16" fill="#8fbfad"/><rect x="40" y="300" width="300" height="16" fill="#8fbfad"/>
+      <rect x="70" y="60" width="40" height="60" rx="8" fill="#a98ae4"/><rect x="140" y="80" width="50" height="40" rx="8" fill="#f2a7b8"/><rect x="220" y="50" width="36" height="70" rx="8" fill="#7fd4b5"/>
+      <rect x="80" y="230" width="60" height="70" rx="10" fill="#ffffff"/><rect x="180" y="250" width="40" height="50" rx="8" fill="#a98ae4"/>
+      <rect x="1360" y="80" width="200" height="240" rx="16" fill="#ffffff"/>
+    </g>
+    <!-- shoulders and coat -->
+    <path d="M300 1000 L330 330 Q345 230 470 190 L700 120 L900 120 L1130 190 Q1255 230 1270 330 L1300 1000 Z" fill="url(#coat)"/>
+    <!-- sweater in the V -->
+    <path d="M700 120 L800 470 L900 120 Z" fill="#2b3443"/>
+    <path d="M735 120 Q800 160 865 120" fill="none" stroke="#3b4657" stroke-width="10"/>
+    <!-- lapels -->
+    <path d="M700 120 L640 128 L560 400 L700 330 L800 520 Z" fill="url(#lap)" stroke="#d3dbd8" stroke-width="2"/>
+    <path d="M900 120 L960 128 L1040 400 L900 330 L800 520 Z" fill="url(#lap)" stroke="#d3dbd8" stroke-width="2"/>
+    <path d="M800 520 L800 1000" stroke="#d3dbd8" stroke-width="3"/>
+    <path d="M816 520 L816 1000" stroke="#e6ecea" stroke-width="2"/>
+    ${[620, 790, 960].map(y => `<circle cx="808" cy="${y}" r="13" fill="#eef2f0" stroke="#c4ccca" stroke-width="2"/><circle cx="804" cy="${y - 3}" r="2" fill="#b0bab7"/><circle cx="812" cy="${y + 3}" r="2" fill="#b0bab7"/>`).join('')}
+    <!-- seams and folds -->
+    <path d="M470 190 Q430 600 470 1000" fill="none" stroke="#e1e8e5" stroke-width="3"/>
+    <path d="M1130 190 Q1170 600 1130 1000" fill="none" stroke="#e1e8e5" stroke-width="3"/>
+    <path d="M620 600 Q600 760 640 900" fill="none" stroke="#edf1f0" stroke-width="10"/>
+    <!-- breast pocket on the wearer's left -->
+    <path d="M900 470 L1190 470 L1190 750 Q1190 776 1164 776 L926 776 Q900 776 900 750 Z" fill="url(#pocket)" stroke="#cdd6d3" stroke-width="2"/>
+    <path d="M906 486 L1184 486" stroke="#d7dfdc" stroke-width="2" stroke-dasharray="7 6"/>
+    <!-- pens in the pocket -->
+    <rect x="1132" y="380" width="18" height="100" rx="8" fill="#0f1622"/><rect x="1146" y="392" width="5" height="70" rx="2" fill="#9aa6a3"/>
+    <rect x="1160" y="400" width="16" height="80" rx="7" fill="#d9486a"/>
+    <path d="M900 470 L1190 470" stroke="#cdd6d3" stroke-width="4"/>
+    <!-- the clip over the hem -->
+    <rect x="1018" y="440" width="54" height="54" rx="14" fill="url(#clip)" stroke="#aeb9b6" stroke-width="2"/>
+    <rect x="1018" y="466" width="54" height="10" fill="#cdd6d3" opacity=".6"/>
+    <!-- callouts -->
+    <g stroke="#0e3b2d" stroke-width="2" fill="none"><path d="M1072 452 H1240 V372 H1292"/><path d="M1184 608 H1292"/></g>
+    <circle cx="1072" cy="452" r="5" fill="#0e3b2d"/><circle cx="1184" cy="608" r="5" fill="#0e3b2d"/>
+    <!-- sound arcs: listening -->
+    <g fill="none" stroke="#0e3b2d" stroke-width="3" stroke-linecap="round" opacity=".55"><path d="M880 560 A70 70 0 0 0 880 660"/><path d="M858 540 A100 100 0 0 0 858 680"/></g>
+  </svg>
+  <div class="brand" style="left:60px;top:56px"><i></i>Lab Buddy</div>
+  ${puck(1045, 608, 250, 'Listening…', { state: 'listening' })}
+  <div class="label" style="left:1302px;top:350px">Spring clip<small>Over the pocket hem · 45 g</small></div>
+  <div class="label" style="left:1302px;top:586px">Hold to talk<small>Side button, works in gloves</small></div>
+  <div class="title" style="left:60px;top:740px">On the lab coat<small>Clipped to the breast pocket. Press, speak, keep working.</small></div>`;
+
+  document.getElementById('root').innerHTML = `<div class="scene" id="scene">${scene === 'coat' ? COAT : HOOD}</div>`;
+  const joey = document.getElementById('joey');
+  window.LabCompanion3D(joey);
+  // hold one frame for the still: notify for the hood (a run finished), listen for the coat
+  const want = scene === 'coat' ? ['listen', 0.6] : ['notify', 0.9];
+  const t = setInterval(() => {
+    if (window.LabCompanion3D.info().mode === '3d' && window.LabCompanion3D.freeze(want[0], want[1])) {
+      clearInterval(t);
+      setTimeout(() => { document.body.dataset.ready = '1'; }, 400);
+    }
+  }, 100);
+}
+</script>
+</body>
+</html>
