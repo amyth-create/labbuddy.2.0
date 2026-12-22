@@ -109,20 +109,20 @@ the researcher's time at the institute, and handed to the PI when they leave.
 
 ## Technical sheet: hardware
 
-A 45 mm, 45 g round device built for gloved, solvent-heavy labs, running a full day and more on a 600 mAh cell. All
+A 50 mm, 45 g round device built for gloved, solvent-heavy labs, running a full day and more on a 600 mAh cell. All
 values are target specifications.
 
 | Part | Specification |
 | --- | --- |
-| Size and weight | Round, about 45 mm across and 14 mm thick; about 45 g |
+| Size and weight | Round, about 50 mm across and 14 mm thick; about 45 g |
 | Wearing | Lab-coat clip, lanyard, magnetic mount for bench or fume-hood sash |
 | Housing | Solvent-resistant polypropylene/PBT-family plastic (not polycarbonate, which cracks under acetone); IP65; 1.5 m drop; wipeable with 70% isopropanol |
 | Controls | One large talk button usable in nitrile gloves; side button for busy mode |
 | Processor | Wearable-class chip with a neural processing unit, 2 GB RAM: on-device noise and echo cancellation, and on-device speech to text so dictation works when Wi-Fi drops |
 | Storage | 32 GB, encrypted: weeks of offline notes and audio |
 | Security | Secure element for device identity and keys; secure boot; entries signed by the device |
-| Unlock | 4 to 6 digit PIN once at undocking, on a large 3 x 4 keypad (about 10 mm keys) usable in gloves; relocks after 60 min unused or when docked; 10 wrong attempts erase local keys and unsynced data, and the erase is logged |
-| Display | 1.8 in round AMOLED, at least 1000 nits, always-on dimmed mode, touch through nitrile gloves |
+| Unlock | 4 to 6 digit PIN once at undocking, on a large 3 x 4 keypad (keys about 9 mm) usable in gloves; relocks after 60 min unused or when docked; 10 wrong attempts erase local keys and unsynced data, and the erase is logged |
+| Display | 1.75 in round AMOLED, at least 1000 nits, always-on dimmed mode, touch through nitrile gloves |
 | Microphones | 3-microphone array with beamforming, for fume hoods at about 55 to 65 dB |
 | Audio out | Small speaker at low volume; Bluetooth LE Audio earbuds |
 | Haptics | Linear resonant actuator for distinct Now and Soon patterns |

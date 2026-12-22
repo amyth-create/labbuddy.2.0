@@ -12,10 +12,10 @@ build a bench prototype, not a design ready for a circuit board.
 | No single wearable chip found meets every line of the sheet. Qualcomm's Snapdragon W5+ Gen 1 has 802.11n Wi-Fi, not Wi-Fi 6 | Wi-Fi 6 needs a separate radio module, which favours a general-purpose processor |
 | NXP's i.MX 93 with an NXP Wi-Fi 6 module covers the sheet on paper and can be bought in single units | Chosen for the prototype on 2026-12-22 (see the [decision log](decisions.md)) |
 | A development board with that processor, 2 GB RAM, 32 GB storage and the Wi-Fi 6 radio sells for $74 to $102 | The main risks can be measured on a bench before any custom board exists |
-| A 1.8 in round display does not fit a 45 mm housing: a 1.75 in panel is about 46 mm wide on its own | Either the housing grows to about 50 mm or the display shrinks to about 1.43 in |
+| A 1.8 in round display does not fit a 45 mm housing: a 1.75 in panel is about 46 mm wide on its own | Decided 2026-12-22: the housing is about 50 mm, with a 1.75 in display |
 | Round panels found on sale are rated 350 to 700 nits, not 1000 | 1000 nits needs a custom or supplier-confirmed panel |
 | The 15 mW idle figure only works if the processor sleeps between presses | Sleep power and wake time are the first things to measure |
-| Parts cost estimate: $99 to $212 per device with dock, at about 1000 units | Against the $250 to $350 price estimate; tooling and certification not included |
+| Parts cost estimate: $105 to $212 per device with dock, at about 1000 units | Against the $250 to $350 price estimate; tooling and certification not included |
 
 ## The sheet against available parts
 
@@ -24,9 +24,9 @@ knowledge of the part class and still to be confirmed in a datasheet.
 
 | Sheet line | Finding | Basis | Status |
 | --- | --- | --- | --- |
-| Round, about 45 mm across | Inner cavity about 41 mm after 2 mm walls; board about 39 mm | Estimate | Tight |
-| 1.8 in round AMOLED | 1.75 in panel: active area 43.76 mm, module 45.93 x 46.35 mm. 1.43 in panel: active area 36.35 mm, module 39.15 x 39.23 mm | Checked | **Conflict with 45 mm** |
-| PIN keypad, 3 x 4, about 10 mm keys | Largest key pitch in a 3 x 4 grid: 9.1 mm at 1.8 in, 8.8 mm at 1.75 in, 7.3 mm at 1.43 in. With 1 to 9 and a centred 0: 9.5 mm at 1.75 in, 7.9 mm at 1.43 in | Calculated | Short of 10 mm at every size |
+| Round, about 50 mm across (was 45 mm) | Inner cavity about 46 mm after 2 mm walls; board about 44 mm | Estimate | OK |
+| 1.75 in round AMOLED (was 1.8 in) | Panel: active area 43.76 mm, module 45.93 x 46.35 mm. With a 1.5 mm wall at the display lip and 0.3 mm clearance the housing is 49.95 mm at least. The 1.43 in alternative (module 39.15 x 39.23 mm) was not chosen | Panel checked; housing calculated | Fits 50 mm with no margin |
+| PIN keypad, 3 x 4, keys about 9 mm (was 10 mm) | Largest key pitch on the 1.75 in display: 8.8 mm in a 3 x 4 grid, 9.5 mm with 1 to 9 and a centred 0 | Calculated | OK |
 | At least 1000 nits | Listings for round 466 x 466 panels: 350 to 700 nits | Checked | **Not found off the shelf** |
 | Touch through nitrile gloves | Depends on touch controller tuning; ask the panel supplier | Recalled | Unverified |
 | Chip with a neural processing unit, 2 GB RAM | i.MX 93: two Cortex-A55 at 1.7 GHz, a Cortex-M33 and an Ethos-U65 unit; modules list up to 2 GB | Checked | OK |
@@ -34,7 +34,7 @@ knowledge of the part class and still to be confirmed in a datasheet.
 | 32 GB encrypted storage | Standard eMMC part; the FRDM board carries 32 GB | Checked | OK |
 | Wi-Fi 6, WPA2/WPA3-Enterprise | Murata Type 2EL module (NXP IW612): Wi-Fi 6, 8.8 x 7.7 x 1.3 mm. Enterprise login is handled by software on the processor | Size checked; login recalled | Test on eduroam |
 | Bluetooth 5.3, LE Audio earbuds | The same module lists Bluetooth 5.3 or 5.4 depending on the source; LE Audio support not confirmed | Checked | Unverified |
-| About 600 mAh | Round cells 35 mm across and 5 to 6 mm thick are listed at 480 to 630 mAh. A common rectangular 600 mAh cell (35 x 25 x 6 mm, 43 mm diagonal) does not fit a 41 mm cavity | Checked | OK with a round cell |
+| About 600 mAh | Round cells 35 mm across and 5 to 6 mm thick are listed at 480 to 630 mAh. A common rectangular 600 mAh cell (35 x 25 x 6 mm, 43 mm diagonal) also fits the 46 mm cavity | Checked | OK |
 | 14 mm thick | Stack estimate below comes to 13.5 mm before the speaker, the vibration motor and the clip | Estimate | **Very tight** |
 | Idle with Wi-Fi 15 mW | The i.MX 93 awake and idle is reported at about 174 mW for chip and memory (a forum summary of NXP's measurement note). Sleep figures were not found | Checked, secondary source | **Must sleep; measure** |
 
@@ -109,8 +109,8 @@ Candidates name a part class to start from, not a final choice.
 | Storage | 32 GB eMMC 5.1 | About 11.5 x 13 mm; a combined RAM and storage package would save about 150 mm² | Recalled |
 | Security | Secure element (NXP EdgeLock SE05x class) plus the processor's secure boot | Device identity, entry signing, key wipe after 10 wrong PINs | Recalled |
 | Radio | Murata Type 2EL (NXP IW612) | Pre-certified module, 8.8 x 7.7 x 1.3 mm; includes an unused 802.15.4 radio | Checked |
-| Display | Round AMOLED, 466 x 466, MIPI-DSI, CO5300-class driver, on-cell touch | 1.43 in or 1.75 in; see open decisions | Checked |
-| Microphones | 3 x PDM MEMS, signal-to-noise 65 dB or better, behind membrane vents | Spacing limited to about 30 mm by the housing | Recalled |
+| Display | Round AMOLED, 1.75 in, 466 x 466, MIPI-DSI, CO5300-class driver, on-cell touch | 700 nits as listed; brightness is an open decision | Checked |
+| Microphones | 3 x PDM MEMS, signal-to-noise 65 dB or better, behind membrane vents | Spacing limited to about 35 mm by the housing | Recalled |
 | Speaker | Micro speaker with an I2S class-D amplifier | Needs its own sealed vent and about 3 mm of height | Recalled |
 | Haptics | Linear resonant actuator, 8 mm class, with a driver (TI DRV2605L class) | Now and Soon patterns stored in the driver | Recalled |
 | Battery | Round lithium polymer, 35 mm x 6 mm, with protection circuit | Listed at up to 630 mAh | Checked |
@@ -175,15 +175,15 @@ awake all day at the reported 174 mW, idle alone would take 1740 mWh.
 
 | Check | Figure | Basis |
 | --- | --- | --- |
-| Housing volume, 45 mm x 14 mm | 22.3 cm³ | Calculated |
-| Board area, 39 mm round, one side | 1195 mm² | Calculated |
-| Five largest parts (processor, RAM, storage, power IC, radio) | 532 mm², 45% of one side | Calculated from recalled package sizes |
+| Housing volume, 50 mm x 14 mm | 27.5 cm³ | Calculated |
+| Board area, 44 mm round, one side | 1521 mm² | Calculated |
+| Five largest parts (processor, RAM, storage, power IC, radio) | 532 mm², 35% of one side | Calculated from recalled package sizes |
 | Board type | 8 to 10 layers with microvias, parts on both sides | Estimate |
-| Thickness stack: lens 1.0, adhesive 0.15, panel 0.82, gap 0.3, board with parts 3.3, cell with swell room 6.4, back wall 1.5 | 13.5 mm of 14 mm | Estimate |
+| Thickness stack: lens 1.0, adhesive 0.15, panel 0.8, gap 0.3, board with parts 3.3, cell with swell room 6.4, back wall 1.5 | 13.5 mm of 14 mm | Estimate |
 
-The stack leaves no place yet for the speaker and the vibration motor (each about 3 mm tall), which do not fit beside
-a 35 mm cell in a 41 mm cavity, and it excludes the clip and the mount magnet. A mechanical model has to settle this;
-a 50 mm housing would ease the display, the keypad, the board and the speaker at once.
+The stack has no layer for the speaker and the vibration motor (each about 3 mm tall). In the 46 mm cavity a 35 mm
+cell pushed to one side leaves a crescent up to 11 mm wide for them (estimate). The stack excludes the clip and the
+mount magnet. A mechanical model has to settle the exact diameter, 50 to 51 mm, and the thickness.
 
 ## Cost estimate
 
@@ -194,19 +194,19 @@ Unit prices are recalled typical prices at about 1000 units, not quotes; the lin
 | --- | --- | --- |
 | Compute (processor, power IC, RAM, storage, secure element) | $29.50 | $61.00 |
 | Radio | $8.50 | $14.50 |
-| Display | $14.30 | $40.50 |
+| Display | $20.30 | $40.50 |
 | Audio | $5.90 | $12.70 |
 | Haptics | $2.00 | $4.00 |
 | Power (cell, charger, gauge, protection) | $6.00 | $12.50 |
 | Buttons, sensor, contacts, magnets | $2.00 | $5.00 |
 | Board, small parts, assembly and test | $15.00 | $31.00 |
 | Housing | $6.00 | $12.00 |
-| **Device** | **$89.20** | **$193.20** |
+| **Device** | **$95.20** | **$193.20** |
 | Dock | $8.00 | $15.00 |
 | Packaging and cable | $2.00 | $4.00 |
-| **Total** | **$99.20** | **$212.20** |
+| **Total** | **$105.20** | **$212.20** |
 
-At the midpoints, parts are about half of the brief's price estimate ($156 against $300). Not estimated: moulding
+At the midpoints, parts are about half of the brief's price estimate ($159 against $300). Not estimated: moulding
 tools, radio and safety certification, battery transport testing, and engineering time.
 
 ## Prototype path
@@ -225,12 +225,13 @@ the memory routing and the antenna.
 
 | Decision | Options | Recommendation |
 | --- | --- | --- |
-| Housing and display size | 45 mm with a 1.43 in display (keys about 7.3 to 7.9 mm), or about 50 mm with a 1.75 in display (keys about 8.8 to 9.5 mm) | About 50 mm: gloved PIN entry is the reason the keys were sized at 10 mm |
 | Display brightness | Accept 700 nits, or ask suppliers for a 1000-nit panel | Ask two suppliers before deciding |
 | Data on the dock pins | Power only, or power plus USB | Power plus USB, for setup and factory programming |
 | Motion sensor | Leave out as in the brief, or add one | Leave out until a feature needs it |
 
-The first two change the hardware sheet and the decision log ("Round 45 mm device"), so they wait for a decision.
+Decided so far, in the [decision log](decisions.md): the i.MX 93 route, and a housing of about 50 mm with a 1.75 in
+display. The brightness decision would change the hardware sheet. The weight target of 45 g has not been
+re-estimated for the larger housing.
 
 ## What was and was not done
 
