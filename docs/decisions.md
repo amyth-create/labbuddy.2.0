@@ -38,4 +38,11 @@ Product decisions for Lab Buddy 2.0, newest area last. All were made on 2026-12-
 | Decision | Why |
 |---|---|
 | Unlock with a PIN on screen, entered once at undocking | Fingerprints do not work through gloves; a badge reader was not wanted |
-| Round 45 mm device, solvent-resistant IP65 housing, NPU with on-device speech to text, 3 microphones, vibration motor (LRA), always-on AMOLED, Wi-Fi 6 Enterprise and Bluetooth, about 600 mAh | Follows from the decisions above; see the technical sheet |
+| Round 50 mm device with a 1.75 in display, solvent-resistant IP65 housing, NPU for noise and echo cancelling, 3 microphones, vibration motor (LRA), always-on AMOLED, Wi-Fi 6 Enterprise and Bluetooth, about 600 mAh | Follows from the decisions above; see the technical sheet |
+
+## Claims taken out
+
+| Decision | Why |
+|---|---|
+| Lab Buddy does not claim offline dictation or on-device speech to text, does not claim to keep the original audio with each entry, and does not claim calculation tools for numbers | Removed from the landing page and the brief by the user on 2026-12-22 |
+| Size and display set to 50 mm across and 1.75 in | Changed on the landing page by the user on 2026-12-22 |

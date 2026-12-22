@@ -44,7 +44,6 @@ A researcher's day, with sample names and times made up for illustration.
 - Joey reads the draft back; one press confirms it. Nothing is filed without that press.
 - Entries are never overwritten: each edit is a new version, and the old one stays readable.
 - Kinds: observation, run, result, idea, conversation summary, attachment.
-- Original audio and transcript are kept with each dictated entry.
 - Speech recognition is tuned to lab vocabulary and adapts to the owner's voice and corrections.
 
 ### Research partner
@@ -61,7 +60,7 @@ the lab's chemicals, instruments and SOPs, and anything new is flagged for revie
 proposal's usefulness is measured.
 
 Every factual claim carries a source: a note id, a paper with its DOI and page, a tool result, or "general knowledge,
-unverified". Numbers come from calculation tools; compound names are resolved to structures.
+unverified". Compound names are resolved to structures.
 
 ### Proactive nudges
 
@@ -99,7 +98,7 @@ there and can export everything.
 | Audit trail | Every event, private entries included: versions, confirmations, signatures, visibility changes, shares, exports, metadata views. Checksum-chained, with trusted timestamps |
 | PI and lab manager | See only metadata of private entries while the researcher works there: that an entry exists, its date, kind, version count and integrity. Titles count as content |
 | Ownership | The institute |
-| Export | Full copy at any time: PDF/A for reading, JSON or Markdown with attachments and audio, plus the checksum chain so integrity can be verified without Lab Buddy |
+| Export | Full copy at any time: PDF/A for reading, JSON or Markdown with attachments, plus the checksum chain so integrity can be verified without Lab Buddy |
 | On leaving | 30-day review to export and re-file entries; nothing can be deleted; private entries then become readable by the PI, like a paper notebook handed over |
 | Joey's reach | Uses the owner's private entries only in the owner's conversations; never another person's private entries |
 | Keys | Each researcher's private content is encrypted with their own key plus an institute key used at handover; every key use is logged |
@@ -109,20 +108,20 @@ the researcher's time at the institute, and handed to the PI when they leave.
 
 ## Technical sheet: hardware
 
-A 45 mm, 45 g round device built for gloved, solvent-heavy labs, running a full day and more on a 600 mAh cell. All
+A 50 mm, 45 g round device built for gloved, solvent-heavy labs, running a full day and more on a 600 mAh cell. All
 values are target specifications.
 
 | Part | Specification |
 | --- | --- |
-| Size and weight | Round, about 45 mm across and 14 mm thick; about 45 g |
+| Size and weight | Round, about 50 mm across and 14 mm thick; about 45 g |
 | Wearing | Lab-coat clip, lanyard, magnetic mount for bench or fume-hood sash |
 | Housing | Solvent-resistant polypropylene/PBT-family plastic (not polycarbonate, which cracks under acetone); IP65; 1.5 m drop; wipeable with 70% isopropanol |
 | Controls | One large talk button usable in nitrile gloves; side button for busy mode |
-| Processor | Wearable-class chip with a neural processing unit, 2 GB RAM: on-device noise and echo cancellation, and on-device speech to text so dictation works when Wi-Fi drops |
-| Storage | 32 GB, encrypted: weeks of offline notes and audio |
+| Processor | Wearable-class chip with a neural processing unit, 2 GB RAM: on-device noise and echo cancellation |
+| Storage | 32 GB, encrypted |
 | Security | Secure element for device identity and keys; secure boot; entries signed by the device |
-| Unlock | 4 to 6 digit PIN once at undocking, on a large 3 x 4 keypad (about 10 mm keys) usable in gloves; relocks after 60 min unused or when docked; 10 wrong attempts erase local keys and unsynced data, and the erase is logged |
-| Display | 1.8 in round AMOLED, at least 1000 nits, always-on dimmed mode, touch through nitrile gloves |
+| Unlock | 4 to 6 digit PIN once at undocking, on a large 3 x 4 keypad (keys about 9 mm) usable in gloves; relocks after 60 min unused or when docked; 10 wrong attempts erase local keys and unsynced data, and the erase is logged |
+| Display | 1.75 in round AMOLED, at least 1000 nits, always-on dimmed mode, touch through nitrile gloves |
 | Microphones | 3-microphone array with beamforming, for fume hoods at about 55 to 65 dB |
 | Audio out | Small speaker at low volume; Bluetooth LE Audio earbuds |
 | Haptics | Linear resonant actuator for distinct Now and Soon patterns |
@@ -150,10 +149,10 @@ and audit trail; the desk is where entries are reviewed, shared, signed and expo
 
 ```mermaid
 flowchart LR
-  D["Lab Buddy device<br/>press to talk, Joey, haptics<br/>speech to text on board<br/>offline queue, signed entries"]
+  D["Lab Buddy device<br/>press to talk, Joey, haptics<br/>noise and echo cancelling<br/>signed entries, PIN unlock"]
   subgraph C["Lab Buddy core, in the institute's Azure"]
     S["Speech"] --- O["Orchestrator"] --- M["Models (Azure AI Foundry)"]
-    T["Exact tools"] --- N["Notebook and memory"] --- P["Proactive engine"] --- A["Audit trail and keys"]
+    T["Lookup tools"] --- N["Notebook and memory"] --- P["Proactive engine"] --- A["Audit trail and keys"]
   end
   D <-- "encrypted Wi-Fi link" --> C
   C <--> I["Integrations<br/>lab notebook (NOMAD), instruments<br/>inventory, calendar, email, literature"]
@@ -163,9 +162,9 @@ flowchart LR
 | Layer | Specification |
 | --- | --- |
 | Hosting | The institute's Azure; all models through Azure AI Foundry deployments |
-| Speech | Speech to text tuned to lab vocabulary and the owner's voice; on-device fallback; natural text to speech |
+| Speech | Speech to text tuned to lab vocabulary and the owner's voice; natural text to speech |
 | Models | A strong model for research talk and proposals; a small fast one for routing and drafting |
-| Exact tools | Unit, dilution and stoichiometry calculations; name-to-structure; PubChem lookups; safety data sheets |
+| Lookup tools | Name-to-structure; PubChem lookups; safety data sheets |
 | Memory | One graph of entries, runs, samples and papers; answers cite entry ids, DOIs and pages |
 | Literature | Crossref, PubMed, arXiv and ChemRxiv; the institute's licensed databases where an API is allowed |
 | Security | Per-device identity; TLS on every link; per-user encryption keys plus an institute key in Azure Key Vault |
