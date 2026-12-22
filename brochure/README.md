@@ -22,7 +22,11 @@ cd brochure && python3 -m http.server 8931     # then open http://127.0.0.1:8931
 
 ## Publish
 
-Publish `index.html`, `img/labbuddy-lab-coat.jpg` and the three `js/` files together, at those paths: `js/companion3d.js` loads the other two by
+**Website:** `.github/workflows/pages.yml` publishes `index.html`, `js/` and `img/` to GitHub Pages on every push to
+`main` that touches `brochure/`. One-time setup: repository Settings -> Pages -> Source: GitHub Actions. The site is
+public, at https://amyth-create.github.io/labbuddy.2.0/ (a private repository needs a paid GitHub plan for Pages).
+
+**Claude artifact:** Publish `index.html`, `img/labbuddy-lab-coat.jpg` and the three `js/` files together, at those paths: `js/companion3d.js` loads the other two by
 relative path. A change to the page goes to two places: this repository and the artifact.
 
 Checked on 2026-12-22 in Chromium at 1360 px, at 390 px and in dark mode: 3D Joey renders, no console errors, no

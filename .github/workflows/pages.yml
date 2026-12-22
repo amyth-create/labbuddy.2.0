@@ -1,0 +1,39 @@
+# Publishes the landing page (brochure/) to GitHub Pages on every push to main.
+# One-time setup in the repository: Settings -> Pages -> Source: GitHub Actions.
+# The site is public: https://amyth-create.github.io/labbuddy.2.0/
+name: Landing page
+
+on:
+  push:
+    branches: [main]
+    paths: ['brochure/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect the page and the files it loads
+        run: |
+          mkdir -p _site
+          cp brochure/index.html _site/
+          cp -r brochure/js brochure/img _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
