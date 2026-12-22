@@ -12,7 +12,7 @@ build a bench prototype, not a design ready for a circuit board.
 | No single wearable chip found meets every line of the sheet. Qualcomm's Snapdragon W5+ Gen 1 has 802.11n Wi-Fi, not Wi-Fi 6 | Wi-Fi 6 needs a separate radio module, which favours a general-purpose processor |
 | NXP's i.MX 93 with an NXP Wi-Fi 6 module covers the sheet on paper and can be bought in single units | Chosen for the prototype on 2026-12-22 (see the [decision log](decisions.md)) |
 | A development board with that processor, 2 GB RAM, 32 GB storage and the Wi-Fi 6 radio sells for $74 to $102 | The main risks can be measured on a bench before any custom board exists |
-| A 1.8 in round display does not fit a 45 mm housing: a 1.75 in panel is about 46 mm wide on its own | Decided 2026-12-22: the housing is about 50 mm, with a 1.75 in display |
+| A 1.8 in round display does not fit a 45 mm housing: a 1.75 in panel is about 46 mm wide on its own | Decided 2026-12-22: the housing is 52 mm, with a 1.75 in display |
 | Round panels found on sale are rated 350 to 700 nits, not 1000 | 1000 nits needs a custom or supplier-confirmed panel |
 | The 15 mW idle figure only works if the processor sleeps between presses | Sleep power and wake time are the first things to measure |
 | Parts cost estimate: $105 to $212 per device with dock, at about 1000 units | Against the $250 to $350 price estimate; tooling and certification not included |
@@ -24,8 +24,8 @@ knowledge of the part class and still to be confirmed in a datasheet.
 
 | Sheet line | Finding | Basis | Status |
 | --- | --- | --- | --- |
-| Round, about 50 mm across (was 45 mm) | Inner cavity about 46 mm after 2 mm walls; board about 44 mm | Estimate | OK |
-| 1.75 in round AMOLED (was 1.8 in) | Panel: active area 43.76 mm, module 45.93 x 46.35 mm. With a 1.5 mm wall at the display lip and 0.3 mm clearance the housing is 49.95 mm at least. The 1.43 in alternative (module 39.15 x 39.23 mm) was not chosen | Panel checked; housing calculated | Fits 50 mm with no margin |
+| Round, 52 mm across (was 45 mm) | Housing model: 1.8 mm side wall, 48.4 mm cavity, 44 mm board | Modelled | OK |
+| 1.75 in round AMOLED (was 1.8 in) | Panel: active area 43.76 mm, module 45.93 x 46.35 mm. In the housing model the lens glue seat beside the display's flex tail is 0.9 mm wide at 52 mm (0.4 mm at 51 mm). The 1.43 in alternative (module 39.15 x 39.23 mm) was not chosen | Panel checked; seat modelled | OK at 52 mm |
 | PIN keypad, 3 x 4, keys about 9 mm (was 10 mm) | Largest key pitch on the 1.75 in display: 8.8 mm in a 3 x 4 grid, 9.5 mm with 1 to 9 and a centred 0 | Calculated | OK |
 | At least 1000 nits | Listings for round 466 x 466 panels: 350 to 700 nits | Checked | **Not found off the shelf** |
 | Touch through nitrile gloves | Depends on touch controller tuning; ask the panel supplier | Recalled | Unverified |
@@ -34,7 +34,7 @@ knowledge of the part class and still to be confirmed in a datasheet.
 | 32 GB encrypted storage | Standard eMMC part; the FRDM board carries 32 GB | Checked | OK |
 | Wi-Fi 6, WPA2/WPA3-Enterprise | Murata Type 2EL module (NXP IW612): Wi-Fi 6, 8.8 x 7.7 x 1.3 mm. Enterprise login is handled by software on the processor | Size checked; login recalled | Test on eduroam |
 | Bluetooth 5.3, LE Audio earbuds | The same module lists Bluetooth 5.3 or 5.4 depending on the source; LE Audio support not confirmed | Checked | Unverified |
-| About 600 mAh | Round cells 35 mm across and 5 to 6 mm thick are listed at 480 to 630 mAh. A common rectangular 600 mAh cell (35 x 25 x 6 mm, 43 mm diagonal) also fits the 46 mm cavity | Checked | OK |
+| About 600 mAh | Round cells 35 mm across and 5 to 6 mm thick are listed at 480 to 630 mAh. A common rectangular 600 mAh cell (35 x 25 x 6 mm, 43 mm diagonal) also fits the 48.4 mm cavity | Checked | OK |
 | 14 mm thick | Stack estimate below comes to 13.5 mm before the speaker, the vibration motor and the clip | Estimate | **Very tight** |
 | Idle with Wi-Fi 15 mW | The i.MX 93 awake and idle is reported at about 174 mW for chip and memory (a forum summary of NXP's measurement note). Sleep figures were not found | Checked, secondary source | **Must sleep; measure** |
 
@@ -175,15 +175,16 @@ awake all day at the reported 174 mW, idle alone would take 1740 mWh.
 
 | Check | Figure | Basis |
 | --- | --- | --- |
-| Housing volume, 50 mm x 14 mm | 27.5 cm³ | Calculated |
+| Housing volume, 52 mm x 14 mm | 29.7 cm³ | Calculated |
 | Board area, 44 mm round, one side | 1521 mm² | Calculated |
 | Five largest parts (processor, RAM, storage, power IC, radio) | 532 mm², 35% of one side | Calculated from recalled package sizes |
 | Board type | 8 to 10 layers with microvias, parts on both sides | Estimate |
 | Thickness stack: lens 1.0, adhesive 0.15, panel 0.8, gap 0.3, board with parts 3.3, cell with swell room 6.4, back wall 1.5 | 13.5 mm of 14 mm | Estimate |
 
-The stack has no layer for the speaker and the vibration motor (each about 3 mm tall). In the 46 mm cavity a 35 mm
-cell pushed to one side leaves a crescent up to 11 mm wide for them (estimate). The stack excludes the clip and the
-mount magnet. A mechanical model has to settle the exact diameter, 50 to 51 mm, and the thickness.
+The stack has no layer for the speaker and the vibration motor (each about 3 mm tall). The housing model places them
+beside a 35 mm cell pushed to the top of the 48.4 mm cavity, and comes to 47 g with all parts against the 45 g target.
+The model is the Claude artifact "Lab Buddy: housing model"; it is a concept, unbuilt, with printing, mould draft,
+drop and sealing unchecked.
 
 ## Cost estimate
 
@@ -229,9 +230,9 @@ the memory routing and the antenna.
 | Data on the dock pins | Power only, or power plus USB | Power plus USB, for setup and factory programming |
 | Motion sensor | Leave out as in the brief, or add one | Leave out until a feature needs it |
 
-Decided so far, in the [decision log](decisions.md): the i.MX 93 route, and a housing of about 50 mm with a 1.75 in
-display. The brightness decision would change the hardware sheet. The weight target of 45 g has not been
-re-estimated for the larger housing.
+Decided so far, in the [decision log](decisions.md): the i.MX 93 route, and a housing of 52 mm with a 1.75 in
+display. The brightness decision would change the hardware sheet. The housing model weighs 47 g with all parts, against the
+45 g target; the target is unchanged.
 
 ## What was and was not done
 

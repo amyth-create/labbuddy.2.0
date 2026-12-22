@@ -109,12 +109,12 @@ the researcher's time at the institute, and handed to the PI when they leave.
 
 ## Technical sheet: hardware
 
-A 50 mm, 45 g round device built for gloved, solvent-heavy labs, running a full day and more on a 600 mAh cell. All
+A 52 mm, 45 g round device built for gloved, solvent-heavy labs, running a full day and more on a 600 mAh cell. All
 values are target specifications.
 
 | Part | Specification |
 | --- | --- |
-| Size and weight | Round, about 50 mm across and 14 mm thick; about 45 g |
+| Size and weight | Round, 52 mm across and 14 mm thick; about 45 g |
 | Wearing | Lab-coat clip, lanyard, magnetic mount for bench or fume-hood sash |
 | Housing | Solvent-resistant polypropylene/PBT-family plastic (not polycarbonate, which cracks under acetone); IP65; 1.5 m drop; wipeable with 70% isopropanol |
 | Controls | One large talk button usable in nitrile gloves; side button for busy mode |
