@@ -15,7 +15,7 @@ The working proof of concept (device firmware, lab PC server, web app, Joey's 3D
 | Product brief and technical sheet | [`docs/product-brief.md`](docs/product-brief.md) | The pitch, a day of use, features, privacy model, hardware and software sheets, targets, price |
 | Decision log | [`docs/decisions.md`](docs/decisions.md) | Every product decision made so far, with its reason |
 | Landing page | [`brochure/`](brochure/) | A one-page brochure with the real 3D Joey; see [`brochure/README.md`](brochure/README.md) |
-| Product visuals | [`docs/visuals/`](docs/visuals/) | Lab Buddy docked at a fume hood and clipped to a lab coat, 3200 x 2000 PNG |
+| Product visuals | [`docs/visuals/`](docs/visuals/) | Lab Buddy clipped to a lab coat, 3200 x 2000 PNG |
 
 ## Names
 

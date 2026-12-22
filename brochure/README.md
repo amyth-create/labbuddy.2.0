@@ -6,7 +6,8 @@ A one-page brochure for Lab Buddy 2.0 (concept product, target specifications), 
 | File | What it is |
 |---|---|
 | `index.html` | The page: HTML, CSS and script in one file |
-| `scenes.html` | Source of the product visuals in `docs/visuals/` (`?scene=hood` or `?scene=coat`) |
+| `img/labbuddy-lab-coat.jpg` | The lab coat visual, shown on the page |
+| `scenes.html` | Source of the lab coat visual in `docs/visuals/` |
 | `js/companion3d.js` | Joey's 3D renderer, copied unchanged from `amyth-create/lab-buddy` (`js/companion3d.js`) |
 | `js/companion-model.js` | Joey's model and animation table, copied unchanged from the same place |
 | `js/vendor-three.js` | three.js r187, MIT licence (notice at the top of the file), copied unchanged from the same place |
@@ -21,7 +22,7 @@ cd brochure && python3 -m http.server 8931     # then open http://127.0.0.1:8931
 
 ## Publish
 
-Publish `index.html` and the three `js/` files together, at those paths: `js/companion3d.js` loads the other two by
+Publish `index.html`, `img/labbuddy-lab-coat.jpg` and the three `js/` files together, at those paths: `js/companion3d.js` loads the other two by
 relative path. A change to the page goes to two places: this repository and the artifact.
 
 Checked on 2026-12-22 in Chromium at 1360 px, at 390 px and in dark mode: 3D Joey renders, no console errors, no
@@ -29,8 +30,9 @@ sideways scroll. Sample names, ids and times on the page are made up.
 
 ## Product visuals
 
-`docs/visuals/labbuddy-fume-hood.png` and `labbuddy-lab-coat.png` are rendered from `scenes.html` at 2x, with Joey
-held on one animation frame. To render them again, from the repository root:
+`docs/visuals/labbuddy-lab-coat.png` is rendered from `scenes.html` at 2x, with Joey held on one animation frame.
+`img/labbuddy-lab-coat.jpg` is the same picture at 2000 px for the landing page
+(`ffmpeg -i docs/visuals/labbuddy-lab-coat.png -vf scale=2000:-1 -q:v 3 brochure/img/labbuddy-lab-coat.jpg`). To render them again, from the repository root:
 
 ```bash
 (cd brochure && python3 -m http.server 8932 &) ; node docs/visuals/render.js
