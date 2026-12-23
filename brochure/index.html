@@ -230,6 +230,23 @@ dl.spec dt{color:#a4f7d4;font-weight:600;padding-right:14px}
 .big{font-size:44px;font-weight:700;letter-spacing:-0.03em;line-height:1}
 .not{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .not span{border:1px solid #2a3749;border-radius:999px;padding:6px 12px;font-size:13.5px;color:#c9d3da}
+.inside{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:center;margin-bottom:40px;padding:20px 32px 20px 20px}
+@media(max-width:900px){.inside{grid-template-columns:minmax(0,1fr);gap:20px;padding:20px}}
+.stage{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden}
+.stage canvas,.stage img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage img{object-fit:contain}
+.stage canvas{opacity:0;touch-action:pan-y;cursor:grab}
+.stage.is-3d canvas{opacity:1}
+.stage.is-3d img{visibility:hidden}
+.stage canvas:focus-visible{outline:3px solid var(--coral);outline-offset:-3px}
+.inside h3{margin-bottom:12px}
+.inside p{font-size:15px;color:#c9d3da}
+.apart{display:grid;gap:10px;margin:24px 0 18px;font-size:14px;font-weight:600;color:#a4f7d4}
+.apart input{width:100%;margin:0;accent-color:#a4f7d4}
+.apart input:focus-visible{outline:3px solid var(--coral);outline-offset:4px}
+.views{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.views button{background:none;border:1px solid #2a3749;border-radius:999px;padding:7px 16px;font-size:13.5px;color:#c9d3da}
+.views button:hover{border-color:#a4f7d4;color:#fff}
 
 /* footer */
 .end{background:var(--mint);padding:80px 0}
@@ -411,6 +428,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       <h2>Technical sheet.</h2>
       <p class="lede">A 52 mm device built for gloved, solvent-heavy labs, with the notebook, models and audit trail in your institute's own Azure.</p>
     </div>
+    <div class="panel inside">
+      <div class="stage" id="housing">
+        <img src="img/labbuddy-housing.jpg" alt="The Lab Buddy housing taken apart: lens, display, case, board, cell and back cover in a row." loading="lazy">
+        <canvas tabindex="0" aria-label="3D model of the Lab Buddy housing. Drag, or use the arrow keys, to turn it."></canvas>
+      </div>
+      <div>
+        <h3>Inside the housing</h3>
+        <p>The concept model of the 52 mm housing and its 29 parts. Drag to turn it, or slide to take it apart.</p>
+        <label class="apart">Take it apart<input type="range" id="apart" min="0" max="100" value="0"></label>
+        <div class="views"><button type="button" id="viewFront">Front</button><button type="button" id="viewBack">Back</button></div>
+        <p class="note">A concept model, not built. Drop, sealing and moulding are unchecked.</p>
+      </div>
+    </div>
     <div class="sgrid">
       <dl class="spec" id="spec"></dl>
       <div class="side">
@@ -433,6 +463,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 <footer><div class="wrap"><span>Lab Buddy · concept product · Joey is our own character</span><span>Sample names, ids and times on this page are made up.</span></div></footer>
 
 <script src="js/companion3d.js"></script>
+<script src="js/device3d.js"></script>
 <script>
 {
   const $ = id => document.getElementById(id);
@@ -549,6 +580,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   $('asMe').addEventListener('click', () => view(false));
   $('asPi').addEventListener('click', () => view(true));
   drawBook();
+
+  /* ---------- the housing model ---------- */
+  try { if (window.LabHousing3D) window.LabHousing3D($('housing'), { apart: $('apart'), front: $('viewFront'), back: $('viewBack') }); } catch (e) { /* the still picture stays */ }
 
   /* ---------- technical sheet ---------- */
   const SPEC = [

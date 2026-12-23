@@ -16,6 +16,7 @@ The working proof of concept (device firmware, lab PC server, web app, Joey's 3D
 | Decision log | [`docs/decisions.md`](docs/decisions.md) | Every product decision made so far, with its reason |
 | Electronics plan | [`docs/electronics-plan.md`](docs/electronics-plan.md) | Processor options, architecture, power and fit checks, parts cost estimate ([`bom-estimate.csv`](docs/electronics/bom-estimate.csv)), prototype path, open decisions |
 | Bench prototype P0 | [`hardware/bench-p0/`](hardware/bench-p0/) | KiCad schematic, wiring table and device-tree overlay for the first bench build on the NXP FRDM i.MX 93 board; unbuilt |
+| Housing model | [`hardware/housing/`](hardware/housing/) | The 52 mm housing as STL (GitHub shows it in 3D) and STEP, with pictures; a concept, unbuilt. The landing page shows it taken apart |
 | Landing page | [`brochure/`](brochure/) | A one-page brochure with the real 3D Joey, hosted at [amyth-create.github.io/labbuddy.2.0](https://amyth-create.github.io/labbuddy.2.0/); see [`brochure/README.md`](brochure/README.md) |
 | Product visuals | [`docs/visuals/`](docs/visuals/) | Lab Buddy clipped to a lab coat, 3200 x 2000 PNG |
 
