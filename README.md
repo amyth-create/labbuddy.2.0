@@ -14,6 +14,8 @@ The working proof of concept (device firmware, lab PC server, web app, Joey's 3D
 |---|---|---|
 | Product brief and technical sheet | [`docs/product-brief.md`](docs/product-brief.md) | The pitch, a day of use, features, privacy model, hardware and software sheets, targets, price |
 | Decision log | [`docs/decisions.md`](docs/decisions.md) | Every product decision made so far, with its reason |
+| Electronics plan | [`docs/electronics-plan.md`](docs/electronics-plan.md) | Processor options, architecture, power and fit checks, parts cost estimate ([`bom-estimate.csv`](docs/electronics/bom-estimate.csv)), prototype path, open decisions |
+| Bench prototype P0 | [`hardware/bench-p0/`](hardware/bench-p0/) | KiCad schematic, wiring table and device-tree overlay for the first bench build on the NXP FRDM i.MX 93 board; unbuilt |
 | Landing page | [`brochure/`](brochure/) | A one-page brochure with the real 3D Joey, hosted at [amyth-create.github.io/labbuddy.2.0](https://amyth-create.github.io/labbuddy.2.0/); see [`brochure/README.md`](brochure/README.md) |
 | Product visuals | [`docs/visuals/`](docs/visuals/) | Lab Buddy clipped to a lab coat, 3200 x 2000 PNG |
 
@@ -27,6 +29,6 @@ The old name "Tare" is retired.
 | | State |
 |---|---|
 | Product definition | Drafted 2026-12-22 |
-| Hardware | Target specifications only; no prototype |
+| Hardware | Target specifications, an electronics plan and a bench-prototype schematic; nothing built |
 | Software | None written for 2.0; the proof of concept in `lab-buddy` covers dictation to a filed note |
 | Figures | Prices, power, battery life and performance targets are estimates, to be confirmed in a pilot |

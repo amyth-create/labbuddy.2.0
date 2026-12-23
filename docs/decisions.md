@@ -38,11 +38,14 @@ Product decisions for Lab Buddy 2.0, newest area last. All were made on 2026-12-
 | Decision | Why |
 |---|---|
 | Unlock with a PIN on screen, entered once at undocking | Fingerprints do not work through gloves; a badge reader was not wanted |
-| Round 50 mm device with a 1.75 in display, solvent-resistant IP65 housing, NPU for noise and echo cancelling, 3 microphones, vibration motor (LRA), always-on AMOLED, Wi-Fi 6 Enterprise and Bluetooth, about 600 mAh | Follows from the decisions above; see the technical sheet |
+| Round device with a 1.75 in display, solvent-resistant IP65 housing, NPU for noise and echo cancelling, 3 microphones, vibration motor (LRA), always-on AMOLED, Wi-Fi 6 Enterprise and Bluetooth, about 600 mAh | Follows from the decisions above; see the technical sheet |
+| The prototype is built on the NXP i.MX 93 processor with a separate NXP Wi-Fi 6 and Bluetooth module, starting on the FRDM i.MX 93 development board (route B in the [electronics plan](electronics-plan.md)) | Every part can be bought in single units, processor and radio share one vendor's software, and sleep power can be measured on a bench before a custom board exists. Battery life on this chip is unproven until that measurement; the Snapdragon W5+ stays the benchmark for it |
+| The device is 52 mm across, not 45 mm, with a 1.75 in round display in place of 1.8 in | A round display of that class is about 46 mm wide as a part, so it cannot sit in a 45 mm housing; the other choice was a 1.43 in display with PIN keys under 8 mm. The size was first set at about 50 mm, for PIN keys of about 9 mm and room for the board, the cell and the speaker. The housing model then showed a rim 0.2 mm thick beside the display's flex tail at 50 mm and a lens glue seat 0.4 mm wide at 51 mm; 52 mm gives a 0.9 mm seat for the IP65 seal |
+| No magnetic mount: the device is worn on the lab-coat clip or a lanyard | Mount magnets in the back sit against the chest. The review of the housing model calculated a field of at least 1 mT out to about 33 mm behind them, a level that can affect an implanted heart device. The clip and a lanyard cover wearing without magnets |
 
 ## Claims taken out
 
 | Decision | Why |
 |---|---|
 | Lab Buddy does not claim offline dictation or on-device speech to text, does not claim to keep the original audio with each entry, and does not claim calculation tools for numbers | Removed from the landing page and the brief by the user on 2026-12-22 |
-| Size and display set to 50 mm across and 1.75 in | Changed on the landing page by the user on 2026-12-22 |
+| Size and display set to 50 mm across and 1.75 in | Changed on the landing page by the user on 2026-12-22; the size was set to 52 mm later that day, see Hardware |
