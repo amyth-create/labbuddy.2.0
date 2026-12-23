@@ -4,8 +4,8 @@
 FRDM i.MX 93 development board with three microphones, a speaker, a vibration motor and the two buttons, wired on a
 bench. No custom circuit board. **Nothing here has been built or tested.**
 
-Its purpose is to measure what the plan rests on: sleep power, wake time, on-device speech to text, and the radio
-against eduroam and LE Audio earbuds.
+Its purpose is to measure what the plan rests on: sleep power, wake time, and the radio against eduroam and
+LE Audio earbuds.
 
 ![Schematic](labbuddy-bench-p0.png)
 
@@ -126,7 +126,7 @@ cpp -nostdinc -undef -D__DTS__ -x assembler-with-cpp -I include -I $D $D/labbudd
 | Press to first recorded audio sample | 50 ms or less (proposed) | Electronics plan |
 | Press to screen responding | 500 ms or less (proposed) | Electronics plan |
 | Power while talking | The brief budgets 600 mW; the battery target holds up to about 950 mW | Electronics plan |
-| On-device speech to text | Speed, and words misheard on lab vocabulary | Product brief: 3 to 5% at most for the product |
+| On-device noise and echo cancelling | Processor load and added power while talking | Product brief |
 | Wi-Fi | Joins eduroam with WPA2/WPA3-Enterprise | Product brief |
 | Bluetooth | LE Audio with earbuds | Product brief |
 | Three-microphone capture | All three channels record; noise in a fume hood | Product brief |

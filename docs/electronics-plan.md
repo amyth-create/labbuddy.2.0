@@ -30,7 +30,7 @@ knowledge of the part class and still to be confirmed in a datasheet.
 | At least 1000 nits | Listings for round 466 x 466 panels: 350 to 700 nits | Checked | **Not found off the shelf** |
 | Touch through nitrile gloves | Depends on touch controller tuning; ask the panel supplier | Recalled | Unverified |
 | Chip with a neural processing unit, 2 GB RAM | i.MX 93: two Cortex-A55 at 1.7 GHz, a Cortex-M33 and an Ethos-U65 unit; modules list up to 2 GB | Checked | OK |
-| On-device speech to text | NXP publishes speech-to-text results for the i.MX 93 on its two processor cores; an NXP employee states the neural unit is not used for it. Speed and accuracy on lab vocabulary unknown | Checked | Unverified |
+| On-device speech to text | No longer claimed: taken out of the brief on 2026-12-22 (see the [decision log](decisions.md)). For reference, NXP publishes speech-to-text results for the i.MX 93 on its two processor cores; an NXP employee states the neural unit is not used for it | Checked | Not required |
 | 32 GB encrypted storage | Standard eMMC part; the FRDM board carries 32 GB | Checked | OK |
 | Wi-Fi 6, WPA2/WPA3-Enterprise | Murata Type 2EL module (NXP IW612): Wi-Fi 6, 8.8 x 7.7 x 1.3 mm. Enterprise login is handled by software on the processor | Size checked; login recalled | Test on eduroam |
 | Bluetooth 5.3, LE Audio earbuds | The same module lists Bluetooth 5.3 or 5.4 depending on the source; LE Audio support not confirmed | Checked | Unverified |
@@ -47,16 +47,20 @@ knowledge of the part class and still to be confirmed in a datasheet.
 | 2 GB RAM, 32 GB storage | Yes (recalled) | Yes | Yes | No |
 | Wi-Fi 6 | No: 802.11n on Gen 1. Gen 2 is "dual-band"; standard not confirmed | Yes, with the IW612 module | Yes, with a module | Separate radio |
 | Power when idle | Best: built for watches | Sleep needed; unmeasured | Higher than B (recalled) | Lowest |
-| On-device speech to text | Likely (recalled) | Published by NXP on the processor cores; speed unverified | Likely, with headroom | Arm's own demo transcribed "this is a speech test" as "this is a inch testif" |
+| On-device speech to text (no longer required) | Likely (recalled) | Published by NXP on the processor cores; speed unverified | Likely, with headroom | Arm's own demo transcribed "this is a speech test" as "this is a inch testif" |
 | Buying 10 to 100 | Through Qualcomm-licensed design houses or module vendors | Distributors; open datasheets | Distributors; many modules | Distributors |
 | Software | Android or Wear OS (recalled) | Linux | Linux | Bare metal or a small real-time system |
-| Fit to the sheet | Misses Wi-Fi 6 | Meets it on paper | Meets it; battery life at risk | Misses RAM and speech quality |
+| Fit to the sheet | Misses Wi-Fi 6 | Meets it on paper | Meets it; battery life at risk | Misses RAM |
 
 **Decided 2026-12-22: route B for the bench prototype and the first custom board**, with route C as the fallback if
-speech to text is too slow, and route A kept as the benchmark for battery life if the product goes to volume. Reasons:
+the i.MX 93 proves short of computing power, and route A kept as the benchmark for battery life if the product goes to volume. Reasons:
 every part can be bought now, the processor and the radio come from one vendor with shared software, and a $74 to $102
 board already combines them. The cost of B is power: it depends on a sleep state that has not been measured. The
 decision is in [`decisions.md`](decisions.md).
+
+On-device speech to text was taken out of the brief later the same day. That removes one reason for a Linux-class
+processor. The sheet still asks for 2 GB RAM and a neural processing unit, so route B stands; if those two lines were
+relaxed, route D would deserve a second look for its lower power.
 
 ## Architecture (route B)
 
@@ -215,12 +219,12 @@ tools, radio and safety certification, battery transport testing, and engineerin
 
 | Step | What is built | What it measures or proves |
 | --- | --- | --- |
-| P0: bench ([schematic and wiring](../hardware/bench-p0/README.md)) | NXP FRDM i.MX 93 board ($74 to $102), 3 microphones, speaker, vibration motor and 2 buttons, wired on a bench; a 7 in display the board already supports stands in for the round AMOLED | Sleep power and wake time; talking power; speech-to-text speed and misheard-word rate on lab vocabulary; login to eduroam; LE Audio with earbuds |
+| P0: bench ([schematic and wiring](../hardware/bench-p0/README.md)) | NXP FRDM i.MX 93 board ($74 to $102), 3 microphones, speaker, vibration motor and 2 buttons, wired on a bench; a 7 in display the board already supports stands in for the round AMOLED | Sleep power and wake time; talking power; noise and echo cancelling on the three microphones; login to eduroam; LE Audio with earbuds |
 | P1: first custom board | Processor, RAM, storage and radio on a round board in the chosen size, with the round AMOLED | Fit, heat while charging, antenna performance inside the housing, microphone array in a real fume hood, glove touch |
 | P2: pilot units | P1 revised, in moulded housings with the dock | The brief's pilot: 3 to 5 researchers over 4 to 6 weeks |
 
-P0 needs no custom circuit board and answers the two questions the whole plan rests on: whether sleep power fits the
-budget and whether on-device speech to text is good enough. P1 needs an electronics engineer or a design house for
+P0 needs no custom circuit board and answers the question the whole plan rests on: whether sleep power fits the
+budget. P1 needs an electronics engineer or a design house for
 the memory routing and the antenna.
 
 ## Open decisions
