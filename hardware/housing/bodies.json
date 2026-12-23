@@ -1,0 +1,618 @@
+{
+ "note": "Concept model of the Lab Buddy housing, 2026-12-23. Not built; drop, sealing, mould draft and printing unchecked.",
+ "axes": "mm; x right, y toward the back (the display faces -y), z up as worn",
+ "bodies": [
+  {
+   "name": "cover",
+   "part": "cover",
+   "box": [
+    -26.0,
+    -2.1,
+    -1.0,
+    26.0,
+    7.9,
+    51.0
+   ],
+   "grams": 4.6,
+   "triangles": 5908
+  },
+  {
+   "name": "case",
+   "part": "case",
+   "box": [
+    -26.0,
+    -7.0,
+    -1.0,
+    26.0,
+    5.5,
+    56.25
+   ],
+   "grams": 5.6,
+   "triangles": 7004
+  },
+  {
+   "name": "lens",
+   "part": "lens",
+   "box": [
+    -25.1,
+    -6.8,
+    -0.1,
+    25.1,
+    -5.8,
+    50.1
+   ],
+   "grams": 4.9,
+   "triangles": 684
+  },
+  {
+   "name": "display",
+   "part": "display",
+   "box": [
+    -22.97,
+    -5.65,
+    1.61,
+    22.97,
+    -4.85,
+    47.97
+   ],
+   "grams": 4.0,
+   "triangles": 412
+  },
+  {
+   "name": "board",
+   "part": "board",
+   "box": [
+    -22.25,
+    -4.2,
+    3.0,
+    21.2,
+    -0.6,
+    48.6
+   ],
+   "grams": 9.0,
+   "triangles": 1442
+  },
+  {
+   "name": "cell",
+   "part": "cell",
+   "box": [
+    -21.32,
+    -0.6,
+    12.72,
+    17.5,
+    5.4,
+    47.68
+   ],
+   "grams": 11.0,
+   "triangles": 396
+  },
+  {
+   "name": "speaker",
+   "part": "speaker",
+   "box": [
+    -7.5,
+    2.5,
+    2.3,
+    7.5,
+    5.5,
+    11.3
+   ],
+   "grams": 1.2,
+   "triangles": 140
+  },
+  {
+   "name": "motor",
+   "part": "motor",
+   "box": [
+    9.6,
+    2.5,
+    7.2,
+    17.6,
+    5.5,
+    15.2
+   ],
+   "grams": 1.0,
+   "triangles": 284
+  },
+  {
+   "name": "seal",
+   "part": "seal",
+   "box": [
+    -25.36,
+    5.5,
+    -0.37,
+    25.38,
+    6.0,
+    50.37
+   ],
+   "grams": 0.069,
+   "triangles": 944
+  },
+  {
+   "name": "shield",
+   "part": "shield",
+   "box": [
+    -17.6,
+    -0.85,
+    12.6,
+    17.6,
+    -0.6,
+    47.8
+   ],
+   "grams": 0.35,
+   "triangles": 372
+  },
+  {
+   "name": "inserts[0]",
+   "part": "inserts",
+   "box": [
+    -20.37,
+    -4.6,
+    18.63,
+    -17.88,
+    -3.0,
+    21.13
+   ],
+   "grams": 0.054,
+   "triangles": 476
+  },
+  {
+   "name": "inserts[1]",
+   "part": "inserts",
+   "box": [
+    17.88,
+    -4.6,
+    18.63,
+    20.38,
+    -3.0,
+    21.13
+   ],
+   "grams": 0.054,
+   "triangles": 476
+  },
+  {
+   "name": "inserts[2]",
+   "part": "inserts",
+   "box": [
+    -9.62,
+    -4.6,
+    5.81,
+    -7.12,
+    -3.0,
+    8.3
+   ],
+   "grams": 0.054,
+   "triangles": 476
+  },
+  {
+   "name": "inserts[3]",
+   "part": "inserts",
+   "box": [
+    7.12,
+    -4.6,
+    5.81,
+    9.62,
+    -3.0,
+    8.3
+   ],
+   "grams": 0.054,
+   "triangles": 476
+  },
+  {
+   "name": "talk",
+   "part": "talk",
+   "box": [
+    21.94,
+    -2.1,
+    17.0,
+    27.0,
+    3.4,
+    33.0
+   ],
+   "grams": 0.45,
+   "triangles": 80
+  },
+  {
+   "name": "busy",
+   "part": "busy",
+   "box": [
+    -26.6,
+    -1.6,
+    21.0,
+    -22.97,
+    1.9,
+    29.0
+   ],
+   "grams": 0.095,
+   "triangles": 60
+  },
+  {
+   "name": "clip",
+   "part": "clip",
+   "box": [
+    -7.0,
+    7.0,
+    14.93,
+    7.0,
+    9.9,
+    47.45
+   ],
+   "grams": 1.9,
+   "triangles": 582
+  },
+  {
+   "name": "contacts[0]",
+   "part": "contacts",
+   "box": [
+    -17.15,
+    -2.0,
+    8.55,
+    -14.15,
+    7.0,
+    11.55
+   ],
+   "grams": 0.26,
+   "triangles": 500
+  },
+  {
+   "name": "contacts[1]",
+   "part": "contacts",
+   "box": [
+    -13.65,
+    -2.0,
+    8.55,
+    -10.65,
+    7.0,
+    11.55
+   ],
+   "grams": 0.26,
+   "triangles": 500
+  },
+  {
+   "name": "contacts[2]",
+   "part": "contacts",
+   "box": [
+    -17.15,
+    -2.0,
+    12.05,
+    -14.15,
+    7.0,
+    15.05
+   ],
+   "grams": 0.26,
+   "triangles": 500
+  },
+  {
+   "name": "contacts[3]",
+   "part": "contacts",
+   "box": [
+    -13.65,
+    -2.0,
+    12.05,
+    -10.65,
+    7.0,
+    15.05
+   ],
+   "grams": 0.26,
+   "triangles": 500
+  },
+  {
+   "name": "case_screws[0]",
+   "part": "case_screws",
+   "box": [
+    18.81,
+    2.0,
+    34.3,
+    21.81,
+    7.0,
+    37.3
+   ],
+   "grams": 0.092,
+   "triangles": 286
+  },
+  {
+   "name": "case_screws[1]",
+   "part": "case_screws",
+   "box": [
+    -21.81,
+    2.0,
+    34.3,
+    -18.81,
+    7.0,
+    37.3
+   ],
+   "grams": 0.092,
+   "triangles": 286
+  },
+  {
+   "name": "case_screws[2]",
+   "part": "case_screws",
+   "box": [
+    -21.81,
+    2.0,
+    12.7,
+    -18.81,
+    7.0,
+    15.7
+   ],
+   "grams": 0.092,
+   "triangles": 286
+  },
+  {
+   "name": "case_screws[3]",
+   "part": "case_screws",
+   "box": [
+    18.81,
+    2.0,
+    12.7,
+    21.81,
+    7.0,
+    15.7
+   ],
+   "grams": 0.092,
+   "triangles": 286
+  },
+  {
+   "name": "board_screws[0]",
+   "part": "board_screws",
+   "box": [
+    -20.33,
+    -4.2,
+    18.68,
+    -17.93,
+    -1.6,
+    21.07
+   ],
+   "grams": 0.046,
+   "triangles": 468
+  },
+  {
+   "name": "board_screws[1]",
+   "part": "board_screws",
+   "box": [
+    17.93,
+    -4.2,
+    18.68,
+    20.33,
+    -1.6,
+    21.07
+   ],
+   "grams": 0.046,
+   "triangles": 468
+  },
+  {
+   "name": "board_screws[2]",
+   "part": "board_screws",
+   "box": [
+    -9.57,
+    -4.2,
+    5.86,
+    -7.17,
+    -1.6,
+    8.25
+   ],
+   "grams": 0.046,
+   "triangles": 468
+  },
+  {
+   "name": "board_screws[3]",
+   "part": "board_screws",
+   "box": [
+    7.17,
+    -4.2,
+    5.86,
+    9.57,
+    -1.6,
+    8.25
+   ],
+   "grams": 0.046,
+   "triangles": 468
+  }
+ ],
+ "parts": [
+  {
+   "id": "lens",
+   "name": "Lens",
+   "color": "#0d1219",
+   "metallic": 0.0,
+   "roughness": 0.08,
+   "explode_mm": [
+    0,
+    -40,
+    0
+   ]
+  },
+  {
+   "id": "display",
+   "name": "Display",
+   "color": "#141a24",
+   "metallic": 0.0,
+   "roughness": 0.25,
+   "explode_mm": [
+    0,
+    -30,
+    0
+   ]
+  },
+  {
+   "id": "case",
+   "name": "Case",
+   "color": "#e9e6df",
+   "metallic": 0.0,
+   "roughness": 0.62,
+   "explode_mm": [
+    0,
+    -16,
+    0
+   ]
+  },
+  {
+   "id": "talk",
+   "name": "Talk button",
+   "color": "#e0694a",
+   "metallic": 0.0,
+   "roughness": 0.55,
+   "explode_mm": [
+    14,
+    -16,
+    0
+   ]
+  },
+  {
+   "id": "busy",
+   "name": "Busy button",
+   "color": "#7d8694",
+   "metallic": 0.0,
+   "roughness": 0.55,
+   "explode_mm": [
+    -14,
+    -16,
+    0
+   ]
+  },
+  {
+   "id": "inserts",
+   "name": "Board inserts",
+   "color": "#c9a24a",
+   "metallic": 1.0,
+   "roughness": 0.35,
+   "explode_mm": [
+    0,
+    -9,
+    0
+   ]
+  },
+  {
+   "id": "board",
+   "name": "Board",
+   "color": "#1e5c45",
+   "metallic": 0.0,
+   "roughness": 0.5,
+   "explode_mm": [
+    0,
+    -2,
+    0
+   ]
+  },
+  {
+   "id": "board_screws",
+   "name": "Board screws",
+   "color": "#aeb4bb",
+   "metallic": 1.0,
+   "roughness": 0.35,
+   "explode_mm": [
+    0,
+    6,
+    0
+   ]
+  },
+  {
+   "id": "shield",
+   "name": "Cell shield",
+   "color": "#c98a2b",
+   "metallic": 0.0,
+   "roughness": 0.4,
+   "explode_mm": [
+    0,
+    12,
+    0
+   ]
+  },
+  {
+   "id": "cell",
+   "name": "Cell",
+   "color": "#b9bec6",
+   "metallic": 1.0,
+   "roughness": 0.45,
+   "explode_mm": [
+    0,
+    20,
+    0
+   ]
+  },
+  {
+   "id": "speaker",
+   "name": "Speaker",
+   "color": "#2b2f36",
+   "metallic": 0.0,
+   "roughness": 0.5,
+   "explode_mm": [
+    0,
+    29,
+    0
+   ]
+  },
+  {
+   "id": "motor",
+   "name": "Vibration motor",
+   "color": "#9aa0a8",
+   "metallic": 1.0,
+   "roughness": 0.4,
+   "explode_mm": [
+    0,
+    29,
+    0
+   ]
+  },
+  {
+   "id": "seal",
+   "name": "Seal ring",
+   "color": "#3a3f47",
+   "metallic": 0.0,
+   "roughness": 0.8,
+   "explode_mm": [
+    0,
+    35,
+    0
+   ]
+  },
+  {
+   "id": "cover",
+   "name": "Back cover",
+   "color": "#e9e6df",
+   "metallic": 0.0,
+   "roughness": 0.62,
+   "explode_mm": [
+    0,
+    43,
+    0
+   ]
+  },
+  {
+   "id": "contacts",
+   "name": "Dock contacts",
+   "color": "#c9a24a",
+   "metallic": 1.0,
+   "roughness": 0.3,
+   "explode_mm": [
+    0,
+    52,
+    0
+   ]
+  },
+  {
+   "id": "clip",
+   "name": "Clip",
+   "color": "#c9ced3",
+   "metallic": 1.0,
+   "roughness": 0.3,
+   "explode_mm": [
+    0,
+    56,
+    0
+   ]
+  },
+  {
+   "id": "case_screws",
+   "name": "Case screws",
+   "color": "#aeb4bb",
+   "metallic": 1.0,
+   "roughness": 0.35,
+   "explode_mm": [
+    0,
+    60,
+    0
+   ]
+  }
+ ]
+}

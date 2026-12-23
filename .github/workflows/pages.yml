@@ -30,7 +30,7 @@ jobs:
         run: |
           mkdir -p _site
           cp brochure/index.html _site/
-          cp -r brochure/js brochure/img _site/
+          cp -r brochure/js brochure/img brochure/models _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
