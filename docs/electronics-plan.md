@@ -182,7 +182,8 @@ awake all day at the reported 174 mW, idle alone would take 1740 mWh.
 | Thickness stack: lens 1.0, adhesive 0.15, panel 0.8, gap 0.3, board with parts 3.3, cell with swell room 6.4, back wall 1.5 | 13.5 mm of 14 mm | Estimate |
 
 The stack has no layer for the speaker and the vibration motor (each about 3 mm tall). The housing model places them
-beside a 35 mm cell pushed to the top of the 48.4 mm cavity, and comes to 47 g with all parts against the 45 g target.
+beside a 35 mm cell pushed to the top of the 48.4 mm cavity, and comes to 45 g with all parts, on the 45 g target.
+A lanyard ear on the rim makes the device 57.25 mm tall overall.
 The model is the Claude artifact "Lab Buddy: housing model"; it is a concept, unbuilt, with printing, mould draft,
 drop and sealing unchecked.
 
@@ -232,13 +233,14 @@ the memory routing and the antenna.
 | How the dock holds the device | The brief's dock has magnetic pogo pins, and the device no longer carries a magnet: a steel disc in the device with magnets in the dock, or a shaped cradle | Shaped cradle, so no steel sits near the dock contacts |
 
 Decided so far, in the [decision log](decisions.md): the i.MX 93 route, a housing of 52 mm with a 1.75 in
-display, and no magnetic mount. The brightness decision would change the hardware sheet. The housing model weighs 47 g with all parts, against the
-45 g target; the target is unchanged.
+display, and no magnetic mount. The brightness decision would change the hardware sheet. The housing model weighs 45 g with all parts, on the
+45 g target.
 
 ## Housing model: review findings
 
 A review of the housing model on 2026-12-22 measured and calculated the points below. They are estimates from a
-concept model, and none has been acted on except the magnetic mount, which is removed.
+concept model, and none has been acted on except the magnetic mount, which is removed, and a 0.8 mm guard wall added around the
+dock contacts.
 
 | Finding | Figure | Offered change |
 | --- | --- | --- |
