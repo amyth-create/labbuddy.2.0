@@ -232,13 +232,13 @@ dl.spec dt{color:#a4f7d4;font-weight:600;padding-right:14px}
 .not span{border:1px solid #2a3749;border-radius:999px;padding:6px 12px;font-size:13.5px;color:#c9d3da}
 .inside{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:center;margin-bottom:40px;padding:20px 32px 20px 20px}
 @media(max-width:900px){.inside{grid-template-columns:minmax(0,1fr);gap:20px;padding:20px}}
-.stage{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden}
-.stage canvas,.stage img{position:absolute;inset:0;width:100%;height:100%;display:block}
-.stage img{object-fit:contain}
-.stage canvas{opacity:0;touch-action:pan-y;cursor:grab}
-.stage.is-3d canvas{opacity:1}
-.stage.is-3d img{visibility:hidden}
-.stage canvas:focus-visible{outline:3px solid var(--coral);outline-offset:-3px}
+.hstage{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden}
+.hstage canvas,.hstage img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hstage img{object-fit:contain}
+.hstage canvas{opacity:0;touch-action:pan-y;cursor:grab}
+.hstage.is-3d canvas{opacity:1}
+.hstage.is-3d img{visibility:hidden}
+.hstage canvas:focus-visible{outline:3px solid var(--coral);outline-offset:-3px}
 .inside h3{margin-bottom:12px}
 .inside p{font-size:15px;color:#c9d3da}
 .apart{display:grid;gap:10px;margin:24px 0 18px;font-size:14px;font-weight:600;color:#a4f7d4}
@@ -429,7 +429,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       <p class="lede">A 52 mm device built for gloved, solvent-heavy labs, with the notebook, models and audit trail in your institute's own Azure.</p>
     </div>
     <div class="panel inside">
-      <div class="stage" id="housing">
+      <div class="hstage" id="housing">
         <img src="img/labbuddy-housing.jpg" alt="The Lab Buddy housing taken apart: lens, display, case, board, cell and back cover in a row." loading="lazy">
         <canvas tabindex="0" aria-label="3D model of the Lab Buddy housing. Drag, or use the arrow keys, to turn it."></canvas>
       </div>
