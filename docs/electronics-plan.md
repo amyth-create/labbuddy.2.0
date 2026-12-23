@@ -182,7 +182,7 @@ awake all day at the reported 174 mW, idle alone would take 1740 mWh.
 | Thickness stack: lens 1.0, adhesive 0.15, panel 0.8, gap 0.3, board with parts 3.3, cell with swell room 6.4, back wall 1.5 | 13.5 mm of 14 mm | Estimate |
 
 The stack has no layer for the speaker and the vibration motor (each about 3 mm tall). The housing model places them
-beside a 35 mm cell pushed to the top of the 48.4 mm cavity, and comes to 45 g with all parts, on the 45 g target.
+beside a 35 mm cell pushed to the top of the 48.4 mm cavity, and comes to 46.1 g with all parts, against the 45 g target.
 A lanyard ear on the rim makes the device 57.25 mm tall overall.
 The model is the Claude artifact "Lab Buddy: housing model"; it is a concept, unbuilt, with printing, mould draft,
 drop and sealing unchecked.
@@ -233,24 +233,26 @@ the memory routing and the antenna.
 | How the dock holds the device | The brief's dock has magnetic pogo pins, and the device no longer carries a magnet: a steel disc in the device with magnets in the dock, or a shaped cradle | Shaped cradle, so no steel sits near the dock contacts |
 
 Decided so far, in the [decision log](decisions.md): the i.MX 93 route, a housing of 52 mm with a 1.75 in
-display, and no magnetic mount. The brightness decision would change the hardware sheet. The housing model weighs 45 g with all parts, on the
+display, and no magnetic mount. The brightness decision would change the hardware sheet. The housing model weighs 46.1 g with all parts, against the
 45 g target.
 
 ## Housing model: review findings
 
-A review of the housing model on 2026-12-22 measured and calculated the points below. They are estimates from a
-concept model, and none has been acted on except the magnetic mount, which is removed, and a 0.8 mm guard wall added around the
-dock contacts.
+A review of the housing model on 2026-12-22 measured and calculated the points below. All figures are estimates from
+a concept model; nothing has been built or tested.
 
-| Finding | Figure | Offered change |
+| Finding | Figure at review | State in the model |
 | --- | --- | --- |
-| The cell has no pocket and little clearance | Gaps to the cell: speaker 0.20 mm, talk switch 0.40 mm, case rim 0.98 mm, vibration motor 1.15 mm | Cell supplier's drawing first; locating ribs holding the cell 0.5 mm off every hard part; a bay for its tab and leads; a 32 to 33 mm cell if room is short |
-| The board is held at one side and sits over the cell | Board parts 0.6 mm above the cell; free edge moves about 2 mm in a 1.5 m drop (hand estimate) | Insulating shield 0.2 to 0.3 mm thick over the cell; brass inserts and longer screws; support for the board's top edge from the case |
-| Dock contacts | Rigid pins 1.5 mm apart, stopping 0.2 mm short of the board pads | Sprung contacts; pins dead when off the dock |
-| Plastic | No flame rating given | A V-0 grade; printed nylon housings with a live cell for bench use only |
-| Not drawn | Cell temperature cut-off, pressure vent, lanyard | Add them; the lanyard a breakaway type |
+| Magnets in the back sit against the chest | Field of at least 1 mT out to about 33 mm (calculated) | Magnets and mount foot removed; lanyard ear added; a 0.8 mm guard wall stands around the dock contacts |
+| The cell has no pocket and little clearance | Gaps to the cell: speaker 0.20 mm, talk switch 0.40 mm, case rim 0.98 mm, vibration motor 1.15 mm | Locating ribs on the back cover with a bay for the cell's tab and leads. Gaps now: speaker 1.42 mm, talk switch 0.89 mm, case rim 1.48 mm, vibration motor 1.88 mm. Sized for a guessed cell: the supplier's drawing comes first |
+| The board is held at one side and sits over the cell | Board parts 0.6 mm above the cell; free edge moves about 2 mm in a 1.5 m drop (hand estimate) | Three rests on the back cover stop the board 0.1 mm behind its back face; a 0.25 mm polyimide shield covers the cell; brass inserts for the board screws. By hand estimate the board still moves about 0.2 mm in that drop, against 0.35 mm of room over the shield |
+| Board screws | 1.2 mm of thread in plastic | Still 1.2 mm, now in brass: the display leaves room for an insert only 1.6 mm long |
+| Dock contacts | Rigid pins 1.5 mm apart, stopping 0.2 mm short of the board pads | Open: sprung contacts; pins dead when off the dock |
+| Plastic | No flame rating given | Open: a V-0 grade; printed nylon housings with a live cell for bench use only |
+| Not drawn | Cell temperature cut-off, pressure vent | Open |
 
-Have a qualified battery-safety engineer check the design before a live cell goes in.
+Not checked in the model: mould draft and fill of the thin ribs, drop, sealing, printing. Have a qualified
+battery-safety engineer check the design before a live cell goes in.
 
 ## What was and was not done
 
